@@ -719,7 +719,7 @@
     });
 
     updateCartUI();
-/* ==================== 🛡 SHELTER · ЗАЩИТА АДРЕСА ==================== */
+/* ==================== 🛡 SHELTER · ЗАЩИТА АДРЕСА v2 ==================== */
 (function () {
   if (window.__shelterAddrGuard) return;
   window.__shelterAddrGuard = true;
@@ -920,28 +920,36 @@
     });
   });
 
-  var pass = false;
-  wrap.addEventListener('submit', function (e) {
-    if (pass) return;
-    e.preventDefault(); e.stopPropagation();
-    attempted = true;
-    var firstBad = null;
-    keys.forEach(function (k) { var ok = render(k); if (!ok && !firstBad) firstBad = inputs[k]; });
-    if (firstBad) {
-      summary.hidden = false;
-      block.classList.remove('sa-shake'); void block.offsetWidth; block.classList.add('sa-shake');
-      firstBad.focus();
-      block.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    summary.hidden = true;
-    sync();
-    pass = true;
-    try {
-      if (form.requestSubmit) form.requestSubmit();
-      else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    } finally { pass = false; }
-  }, true);
+  var submitBtn = form.querySelector('.submit-order');
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function (e) {
+      attempted = true;
+      var firstBad = null;
+      keys.forEach(function (k) { var ok = render(k); if (!ok && !firstBad) firstBad = inputs[k]; });
+      if (firstBad) {
+        e.preventDefault(); e.stopPropagation();
+        summary.hidden = false;
+        block.classList.remove('sa-shake'); void block.offsetWidth; block.classList.add('sa-shake');
+        firstBad.focus();
+        block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      summary.hidden = true;
+      sync();
+    }, true);
+  }
+
+  var modalBtn = document.getElementById('modalBtn');
+  if (modalBtn) {
+    modalBtn.addEventListener('click', function () {
+      document.getElementById('productModal').classList.remove('active');
+    });
+  }
+
+  setTimeout(function () {
+    var l = document.getElementById('loader');
+    if (l) l.classList.add('hidden');
+  }, 5000);
 
   try {
     var d = JSON.parse(localStorage.getItem('shelterAddrDraft') || '{}');
