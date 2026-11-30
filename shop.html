@@ -147,6 +147,66 @@
       padding: 6px 12px; border-radius: 8px; margin-bottom: 15px; display: inline-block;
     }
 
+    /* Кастомный выбор пробников */
+    .custom-select-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 15px;
+      z-index: 10;
+    }
+    .custom-select-trigger {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s;
+    }
+    .custom-select-trigger:hover { border-color: var(--blue); }
+    .custom-select-trigger::after {
+      content: "▼";
+      font-size: 10px;
+      color: var(--gray);
+      transition: transform 0.3s;
+    }
+    .custom-select-wrap.open .custom-select-trigger::after { transform: rotate(180deg); }
+    
+    .custom-options {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: 0.3s;
+      overflow: hidden;
+    }
+    .custom-select-wrap.open .custom-options {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .custom-option {
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .custom-option:last-child { border-bottom: none; }
+    .custom-option:hover { background: #f4f6fb; color: var(--blue); }
+    .custom-option.selected { background: #e6f0ff; color: var(--blue); font-weight: 800; }
+    
     .qty-controls { 
       display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px;
       background: rgba(255,255,255,0.6); border-radius: 12px; padding: 4px; width: fit-content; margin: 0 auto 15px auto;
@@ -295,13 +355,20 @@
             <h3 class="product-title">Пробник</h3>
             <div class="product-price">от 100 ₽</div>
           </div>
-          <div class="qty-controls" style="flex-direction: column; padding: 5px;" onclick="event.stopPropagation();">
-            <select id="sample-type" class="qty-input" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px;">
-              <option value="1">1 шт — 100 ₽</option>
-              <option value="5">5 шт — 450 ₽</option>
-              <option value="10">10 шт — 900 ₽</option>
-            </select>
+          
+          <!-- Кастомный селект -->
+          <div class="custom-select-wrap" id="sampleSelect" onclick="event.stopPropagation(); toggleSelect(event)">
+            <div class="custom-select-trigger">
+              <span id="sampleTriggerText">1 шт — 100 ₽</span>
+            </div>
+            <div class="custom-options">
+              <div class="custom-option selected" data-value="1" onclick="selectSample(this, 1)">1 шт — 100 ₽</div>
+              <div class="custom-option" data-value="5" onclick="selectSample(this, 5)">5 шт — 450 ₽</div>
+              <div class="custom-option" data-value="10" onclick="selectSample(this, 10)">10 шт — 900 ₽</div>
+            </div>
           </div>
+          <input type="hidden" id="sample-type" value="1">
+          
           <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('sample')">В корзину</button>
         </div>
 
@@ -331,19 +398,33 @@
         
         <div class="form-group">
           <label>ФИО</label>
-          <input type="text" name="name" id="input-name" required placeholder="Иванов Иван Иванович">
+          <input type="text" name="name" id="input-name" required 
+                 placeholder="Иванов Иван Иванович"
+                 pattern="^[А-Яа-яЁёA-Za-z]+\s+[А-Яа-яЁёA-Za-z]+(\s+[А-Яа-яЁёA-Za-z]+)?$"
+                 title="Введите имя и фамилию (например, Иванов Иван)">
         </div>
         <div class="form-group">
           <label>Номер телефона</label>
-          <input type="tel" name="phone" id="input-phone" required placeholder="+7 (999) 999-99-99">
+          <input type="tel" name="phone" id="input-phone" required 
+                 placeholder="+7 (999) 999-99-99"
+                 pattern="^\+7\d{10}$"
+                 title="Введите номер в формате +79999999999"
+                 maxlength="18" value="+7 ">
         </div>
         <div class="form-group">
           <label>Email</label>
-          <input type="email" name="email" id="input-email" required placeholder="mail@example.com">
+          <input type="email" name="email" id="input-email" required 
+                 placeholder="mail@example.com"
+                 pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                 title="Введите корректный email">
         </div>
         <div class="form-group">
           <label>Адрес проживания</label>
-          <input type="text" name="address" id="input-address" required placeholder="Город, улица, дом, квартира">
+          <input type="text" name="address" id="input-address" required 
+                 placeholder="Город, улица, дом, квартира"
+                 pattern="^[А-Яа-яЁёA-Za-z0-9\s\.,\-\/]+$"
+                 minlength="5"
+                 title="Введите полный адрес (город, улица, дом)">
         </div>
         <button type="submit" class="submit-order">Оформить заказ</button>
       </form>
@@ -437,6 +518,31 @@
       document.getElementById('productModal').classList.remove('active');
     }
 
+    // ---------- КАСТОМНЫЙ СЕЛЕКТ ----------
+    function toggleSelect(e) {
+      e.stopPropagation();
+      const wrap = document.getElementById('sampleSelect');
+      wrap.classList.toggle('open');
+    }
+
+    function selectSample(el, val) {
+      // Обновляем текст
+      document.getElementById('sampleTriggerText').innerText = el.innerText;
+      // Обновляем скрытый инпут
+      document.getElementById('sample-type').value = val;
+      // Меняем активный класс
+      document.querySelectorAll('.custom-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+      // Закрываем меню
+      document.getElementById('sampleSelect').classList.remove('open');
+    }
+
+    // Закрываем селект при клике в любое другое место
+    document.addEventListener('click', () => {
+      document.getElementById('sampleSelect').classList.remove('open');
+    });
+
+    // ---------- КОРЗИНА ----------
     function updateCartUI() {
       let totalCount = cart.can + cart.sample;
       let total = 0;
@@ -444,10 +550,7 @@
 
       if (cart.can > 0) {
         let canPrice = cart.can * prices.can;
-        // Скидка: каждые 2 банки дают скидку 200 рублей
-        if (cart.can >= 2) {
-          discount = Math.floor(cart.can / 2) * 200;
-        }
+        if (cart.can >= 2) discount = Math.floor(cart.can / 2) * 200;
         total += canPrice;
       }
       if (cart.sample > 0) total += cart.samplePrice;
@@ -505,8 +608,7 @@
         document.getElementById('qty-can').value = 1;
       } 
       else if (type === 'sample') {
-        let select = document.getElementById('sample-type');
-        let qty = parseInt(select.value);
+        let qty = parseInt(document.getElementById('sample-type').value);
         if (cart.sample + qty > MAX_SAMPLES) {
           alert(`В корзину можно добавить не более ${MAX_SAMPLES} пробников!`);
           return;
@@ -528,54 +630,4 @@
       updateCartUI();
     }
 
-    document.getElementById('openCart').onclick = () => document.getElementById('cartModal').classList.add('active');
-    document.getElementById('closeCart').onclick = () => document.getElementById('cartModal').classList.remove('active');
-
-    document.getElementById('goToCheckout').onclick = () => {
-      if (cart.can + cart.sample === 0) return alert('Корзина пуста!');
-      document.getElementById('cartModal').classList.remove('active');
-      document.getElementById('productsView').style.display = 'none';
-      document.getElementById('checkoutView').classList.add('active');
-      window.scrollTo(0, 0);
-    };
-
-    // ---------- ОТПРАВКА ФОРМЫ В FORMSPREE ----------
-    document.getElementById('orderForm').onsubmit = (e) => {
-      const inputs = e.target.querySelectorAll('input:not([type="hidden"])');
-      let isValid = true;
-
-      inputs.forEach(input => {
-        if (!input.value.trim()) {
-          input.classList.add('error');
-          isValid = false;
-        } else {
-          input.classList.remove('error');
-        }
-      });
-
-      if (!isValid) {
-        e.preventDefault();
-        return; 
-      }
-
-      // Заполняем скрытые поля данными о корзине
-      let orderText = "";
-      if (cart.can > 0) orderText += `Протеин SHELTER: ${cart.can} шт. `;
-      if (cart.sample > 0) orderText += `Пробники: ${cart.sample} шт.`;
-      
-      document.getElementById('hiddenOrder').value = orderText || "Корзина пуста (ошибка)";
-      document.getElementById('hiddenTotal').value = document.getElementById('cartTotal').innerText;
-
-      // Очищаем корзину после отправки
-      cart = { can: 0, sample: 0, samplePrice: 0 };
-      localStorage.setItem('shelterCart', JSON.stringify(cart));
-    };
-
-    document.querySelectorAll('#orderForm input').forEach(input => {
-      input.addEventListener('input', () => input.classList.remove('error'));
-    });
-
-    updateCartUI();
-  </script>
-</body>
-</html>
+    document.getElementById('openCart
