@@ -719,6 +719,237 @@
     });
 
     updateCartUI();
+/* ==================== 🛡 SHELTER · ЗАЩИТА АДРЕСА ==================== */
+(function () {
+  if (window.__shelterAddrGuard) return;
+  window.__shelterAddrGuard = true;
+
+  var old = document.getElementById('input-address');
+  var form = document.getElementById('orderForm');
+  var wrap = document.getElementById('checkoutView');
+  if (!old || !form || !wrap) return;
+
+  var oldGroup = old.closest('.form-group') || old.parentNode;
+  old.removeAttribute('required'); old.removeAttribute('pattern');
+  old.removeAttribute('minlength'); old.removeAttribute('name');
+  oldGroup.style.display = 'none';
+
+  var hidden = document.createElement('input');
+  hidden.type = 'hidden'; hidden.name = 'address'; hidden.id = 'hiddenAddress';
+  form.appendChild(hidden);
+
+  var style = document.createElement('style');
+  style.textContent =
+    'html{scrollbar-width:thin;scrollbar-color:#1958ff #e8eeff;}' +
+    '::-webkit-scrollbar{width:10px;height:10px;}' +
+    '::-webkit-scrollbar-track{background:#e8eeff;}' +
+    '::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1958ff,#7aa2ff);border-radius:8px;border:2px solid #e8eeff;}' +
+    '::-webkit-scrollbar-thumb:hover{background:#1045d6;}' +
+    '.sa-block{background:rgba(255,255,255,.72);border:1.5px solid rgba(25,88,255,.16);border-radius:16px;padding:18px;margin-bottom:20px;backdrop-filter:blur(8px);}' +
+    '.sa-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}' +
+    '.sa-head svg{flex:0 0 auto;}' +
+    '.sa-title{font-weight:800;font-size:15px;color:#0a0a0a;}' +
+    '.sa-sub{font-size:12px;color:#707070;margin-top:2px;}' +
+    '.sa-badge{margin-left:auto;background:#e6f0ff;color:#1958ff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap;}' +
+    '.sa-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}' +
+    '.sa-field{display:flex;flex-direction:column;}' +
+    '.sa-f-city,.sa-f-street{grid-column:span 6;}' +
+    '.sa-f-house,.sa-f-apt,.sa-f-zip{grid-column:span 2;}' +
+    '.sa-field label{font-size:12.5px;font-weight:700;margin-bottom:6px;color:#0a0a0a;}' +
+    '.sa-inputwrap{position:relative;}' +
+    '.sa-inputwrap input{width:100%;padding:13px 38px 13px 14px;border:1.5px solid rgba(10,10,10,.12);border-radius:12px;font-family:inherit;font-size:14px;background:#fff;transition:border-color .2s,box-shadow .2s,background .2s;}' +
+    '.sa-inputwrap input:focus{outline:none;border-color:#1958ff;box-shadow:0 0 0 4px rgba(25,88,255,.12);}' +
+    '.sa-field.ok input{border-color:#12b76a;background:#f6fef9;}' +
+    '.sa-field.bad input{border-color:#ff4d4d;background:#fff7f7;}' +
+    '.sa-mark{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;}' +
+    '.sa-field.ok .sa-mark{opacity:1;color:#12b76a;}' +
+    '.sa-field.bad .sa-mark{opacity:1;color:#ff4d4d;}' +
+    '.sa-err{font-size:12px;color:#d92d20;margin-top:5px;line-height:1.35;display:none;}' +
+    '.sa-field.bad .sa-err{display:block;}' +
+    '.sa-preview{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;background:#eef3ff;border:1.5px dashed rgba(25,88,255,.45);border-radius:12px;font-size:13px;line-height:1.45;color:#0a0a0a;animation:sa-fade .25s ease;}' +
+    '.sa-preview b{color:#1958ff;display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;}' +
+    '.sa-summary{margin-top:12px;padding:11px 14px;background:#fff0f0;border:1.5px solid #ffd6d6;border-radius:12px;color:#c62828;font-size:13px;font-weight:700;}' +
+    '.sa-preview[hidden],.sa-summary[hidden]{display:none;}' +
+    '.sa-block.sa-shake{animation:sa-shake .45s ease;}' +
+    '@keyframes sa-fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}' +
+    '@keyframes sa-shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}' +
+    '@media(max-width:560px){.sa-f-house,.sa-f-apt{grid-column:span 3;}.sa-f-zip{grid-column:span 6;}.sa-badge{display:none;}}';
+  document.head.appendChild(style);
+
+  function field(key, label, ph, ac, ml) {
+    return '<div class="sa-field sa-f-' + key + '" id="sa-field-' + key + '">' +
+      '<label for="sa-' + key + '">' + label + '</label>' +
+      '<div class="sa-inputwrap"><input id="sa-' + key + '" type="text" placeholder="' + ph + '" autocomplete="' + ac + '" maxlength="' + ml + '"' + (key === 'zip' ? ' inputmode="numeric"' : '') + '><span class="sa-mark"></span></div>' +
+      '<div class="sa-err" id="sa-err-' + key + '"></div></div>';
+  }
+
+  var block = document.createElement('div');
+  block.className = 'sa-block';
+  block.innerHTML =
+    '<div class="sa-head">' +
+      '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5l8-3z" fill="#1958ff" opacity=".12" stroke="#1958ff" stroke-width="1.6"/><path d="M8.5 12l2.4 2.4L15.5 9.5" stroke="#1958ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<div><div class="sa-title">Адрес доставки</div><div class="sa-sub">Проверим каждое поле, чтобы посылка точно доехала</div></div>' +
+      '<span class="sa-badge">🛡 защита адреса</span>' +
+    '</div>' +
+    '<div class="sa-grid">' +
+      field('city', 'Город / посёлок *', 'Норильск', 'address-level2', 60) +
+      field('street', 'Улица *', 'Ленина', 'address-line1', 80) +
+      field('house', 'Дом / корпус *', '12 или 12/3', 'address-line2', 12) +
+      field('apt', 'Квартира / офис', '34', 'address-line3', 6) +
+      field('zip', 'Почтовый индекс', '663300', 'postal-code', 6) +
+    '</div>' +
+    '<div class="sa-preview" id="saPreview" hidden><span>📦</span><div><b>Так увидим адрес мы</b><span id="saPreviewText"></span></div></div>' +
+    '<div class="sa-summary" id="saSummary" role="alert" hidden>🛡 Проверь выделенные поля — без точного адреса заказ не доедет.</div>';
+  oldGroup.parentNode.insertBefore(block, oldGroup.nextSibling);
+
+  var KB = ['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбю', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm', 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'];
+  function garbage(s) {
+    var t = s.toLowerCase().replace(/[^a-zа-яё0-9]/g, '');
+    if (/(.)\1{3}/.test(t)) return true;
+    var letters = t.replace(/[^a-zа-яё]/g, '');
+    var uniq = {}; for (var i = 0; i < letters.length; i++) uniq[letters[i]] = 1;
+    if (letters && Object.keys(uniq).length < 2) return true;
+    for (var r = 0; r < KB.length; r++) {
+      var row = KB[r];
+      for (var j = 0; j + 4 <= row.length; j++) {
+        var seq = row.substr(j, 4);
+        if (t.indexOf(seq) !== -1 || t.indexOf(seq.split('').reverse().join('')) !== -1) return true;
+      }
+    }
+    if (letters.length >= 4) {
+      var v = (letters.match(/[аеёиоуыэюяaeiouy]/g) || []).length;
+      if (v / letters.length < 0.18) return true;
+    }
+    if (/[a-z][а-яё]|[а-яё][a-z]/i.test(s)) return true;
+    return false;
+  }
+
+  var rules = {
+    city: function (v) {
+      if (!v) return 'Укажи город — например, Норильск';
+      if (!/^[А-Яа-яЁёA-Za-z\s.\-]+$/.test(v)) return 'Город — только буквы, пробелы и дефис';
+      var L = v.replace(/[^А-Яа-яЁёA-Za-z]/g, '');
+      if (L.length < 2) return 'Слишком короткое название';
+      if (garbage(v)) return 'Похоже на случайный набор букв — проверь название';
+      return '';
+    },
+    street: function (v) {
+      if (!v) return 'Укажи улицу — например, Ленина';
+      if (!/^[А-Яа-яЁёA-Za-z0-9\s.\-\/]+$/.test(v)) return 'Улица — буквы, цифры, дефис и точка';
+      var L = v.replace(/[^А-Яа-яЁёA-Za-z]/g, '');
+      if (L.length < 2 || v.length < 3) return 'Слишком короткое название улицы';
+      if (garbage(v)) return 'Похоже на случайный набор — проверь улицу';
+      return '';
+    },
+    house: function (v) {
+      if (!v) return 'Укажи номер дома';
+      if (!/^\d{1,4}[а-яА-ЯёЁa-zA-Z]?(?:\s?(?:[\/\-]|к(?:орп)?\.?)\s?\d{1,3}[а-яА-ЯёЁ]?)?$/.test(v)) return 'Дом цифрами: 12, 12а, 12/3 или 12 к2';
+      return '';
+    },
+    apt: function (v) {
+      if (v && !/^\d{1,4}[а-яА-Яa-zA-Z]?$/.test(v)) return 'Квартира — цифрами, например 34';
+      return '';
+    },
+    zip: function (v) {
+      if (!v) return '';
+      if (!/^\d{6}$/.test(v)) return 'Индекс — 6 цифр, например 663300';
+      var n = +v; if (n < 100000 || n > 699999) return 'Проверь индекс — похоже на опечатку';
+      return '';
+    }
+  };
+
+  var keys = ['city', 'street', 'house', 'apt', 'zip'];
+  var inputs = {}, fields = {}, errs = {}, marks = {}, touched = {};
+  keys.forEach(function (k) {
+    inputs[k] = document.getElementById('sa-' + k);
+    fields[k] = document.getElementById('sa-field-' + k);
+    errs[k] = document.getElementById('sa-err-' + k);
+    marks[k] = fields[k].querySelector('.sa-mark');
+    touched[k] = false;
+  });
+  var attempted = false;
+  var preview = document.getElementById('saPreview');
+  var previewText = document.getElementById('saPreviewText');
+  var summary = document.getElementById('saSummary');
+
+  function val(k) { return inputs[k].value.trim().replace(/\s+/g, ' '); }
+  function render(k) {
+    var v = val(k), msg = rules[k](v);
+    var show = touched[k] || attempted;
+    fields[k].classList.remove('ok', 'bad');
+    if (v && !msg) { fields[k].classList.add('ok'); marks[k].textContent = '✓'; }
+    else if (msg && show) { fields[k].classList.add('bad'); marks[k].textContent = '!'; errs[k].textContent = msg; }
+    if (!msg) errs[k].textContent = '';
+    inputs[k].setAttribute('aria-invalid', msg && show ? 'true' : 'false');
+    return !msg;
+  }
+
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function composed() {
+    var c = val('city'), s = val('street'), h = val('house'), a = val('apt'), z = val('zip');
+    if (!c && !s && !h) return '';
+    var street = s;
+    if (s && !/^(ул\.?|улица|пр\.?|пр-т|проспект|пер\.?|переулок|б-р|бульвар|ш\.?|шоссе|мкр\.?|микрорайон|пл\.?|площадь|наб\.?|набережная|туп\.?|тупик|аллея|линия|тракт)\s/i.test(s)) street = 'ул. ' + s;
+    var out = cap(c);
+    if (street) out += (out ? ', ' : '') + street;
+    if (h) out += (out ? ', ' : '') + 'д. ' + h;
+    if (a) out += (out ? ', ' : '') + 'кв. ' + a;
+    if (z) out += (out ? ', ' : '') + z;
+    return out;
+  }
+  function sync() {
+    var text = composed();
+    hidden.value = text;
+    preview.hidden = !text;
+    previewText.textContent = text;
+    try {
+      localStorage.setItem('shelterAddrDraft', JSON.stringify({ city: inputs.city.value, street: inputs.street.value, house: inputs.house.value, apt: inputs.apt.value, zip: inputs.zip.value }));
+    } catch (e) {}
+  }
+
+  keys.forEach(function (k) {
+    inputs[k].addEventListener('input', function () {
+      if (k === 'zip') this.value = this.value.replace(/\D/g, '');
+      render(k); sync();
+    });
+    inputs[k].addEventListener('blur', function () {
+      touched[k] = true;
+      this.value = this.value.trim().replace(/\s+/g, ' ');
+      if ((k === 'city' || k === 'street') && this.value) this.value = cap(this.value);
+      render(k); sync();
+    });
+  });
+
+  var pass = false;
+  wrap.addEventListener('submit', function (e) {
+    if (pass) return;
+    e.preventDefault(); e.stopPropagation();
+    attempted = true;
+    var firstBad = null;
+    keys.forEach(function (k) { var ok = render(k); if (!ok && !firstBad) firstBad = inputs[k]; });
+    if (firstBad) {
+      summary.hidden = false;
+      block.classList.remove('sa-shake'); void block.offsetWidth; block.classList.add('sa-shake');
+      firstBad.focus();
+      block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    summary.hidden = true;
+    sync();
+    pass = true;
+    try {
+      if (form.requestSubmit) form.requestSubmit();
+      else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    } finally { pass = false; }
+  }, true);
+
+  try {
+    var d = JSON.parse(localStorage.getItem('shelterAddrDraft') || '{}');
+    keys.forEach(function (k) { if (d[k]) inputs[k].value = d[k]; });
+  } catch (e) {}
+  keys.forEach(function (k) { render(k); });
+  sync();
+})();
   </script>
 </body>
 </html>
