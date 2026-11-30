@@ -630,4 +630,95 @@
       updateCartUI();
     }
 
-    document.getElementById('openCart
+    // ---------- НАСТРОЙКИ ----------
+    const YM_ID = 0; // потом впишешь номер счётчика Метрики
+    const PAYMENT_LINKS = { 2600: '', 5000: '', 100: '', 450: '', 900: '' };
+    function reachGoal(name){ if (window.ym && YM_ID) ym(YM_ID, 'reachGoal', name); }
+
+    function getCartTotal(){
+      return cart.can * prices.can + cart.samplePrice - Math.floor(cart.can / 2) * 200;
+    }
+    function orderText(){
+      const p = [];
+      if (cart.can) p.push('Протеин ' + cart.can + ' шт');
+      if (cart.sample) p.push('Пробники ' + cart.sample + ' шт');
+      return p.join(' + ');
+    }
+
+    // ---------- КОРЗИНА ----------
+    const cartModal = document.getElementById('cartModal');
+    function openCartPanel(){
+      cartModal.style.display = 'flex';
+      requestAnimationFrame(() => requestAnimationFrame(() => cartModal.classList.add('active')));
+    }
+    function closeCartPanel(){
+      cartModal.classList.remove('active');
+      setTimeout(() => { cartModal.style.display = 'none'; }, 400);
+    }
+    document.getElementById('openCart').addEventListener('click', openCartPanel);
+    document.getElementById('closeCart').addEventListener('click', closeCartPanel);
+    cartModal.addEventListener('click', (e) => { if (e.target === cartModal) closeCartPanel(); });
+
+    // ---------- ОФОРМЛЕНИЕ ----------
+    document.getElementById('goToCheckout').addEventListener('click', () => {
+      if (cart.can + cart.sample === 0) { alert('Корзина пуста'); return; }
+      reachGoal('begin_checkout');
+      closeCartPanel();
+      document.getElementById('productsView').style.display = 'none';
+      document.getElementById('checkoutView').classList.add('active');
+      document.getElementById('hiddenOrder').value = orderText();
+      document.getElementById('hiddenTotal').value = getCartTotal() + ' ₽';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function normalizePhone(raw){
+      let d = raw.replace(/\D/g, '');
+      if (d.startsWith('8')) d = '7' + d.slice(1);
+      if (d.startsWith('7')) d = d.slice(1);
+      return d.length === 10 ? '+7' + d : null;
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const phone = normalizePhone(document.getElementById('input-phone').value);
+      if (!phone) { alert('Проверь номер телефона'); return; }
+      document.getElementById('input-phone').value = phone;
+
+      const total = getCartTotal();
+      document.getElementById('hiddenOrder').value = orderText();
+      document.getElementById('hiddenTotal').value = total + ' ₽';
+
+      const btn = form.querySelector('.submit-order');
+      btn.disabled = true; btn.innerText = 'Отправляем заказ...';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('form error');
+        reachGoal('order_submitted');
+        cart = { can: 0, sample: 0, samplePrice: 0 };
+        updateCartUI();
+        const link = PAYMENT_LINKS[total];
+        if (link) {
+          btn.innerText = 'Заказ принят! Переходим к оплате...';
+          window.location.href = link;
+        } else {
+          form.innerHTML = '<div style="text-align:center;padding:40px 0;">' +
+            '<h2 style="font-family:\'Unbounded\';margin-bottom:15px;">Заказ принят!</h2>' +
+            '<p style="color:var(--gray);line-height:1.6;">Сумма: <b>' + total.toLocaleString('ru-RU') +
+            ' ₽</b>.<br>Ссылку на оплату пришлём на твой телефон в течение 15 минут.</p></div>';
+        }
+      } catch (err) {
+        alert('Не получилось отправить заказ. Напиши нам в Telegram: @dmitriy_shelter');
+        btn.disabled = false; btn.innerText = 'Оформить заказ';
+      }
+    });
+
+    updateCartUI();
+  </script>
+</body>
+</html>
