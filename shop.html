@@ -12,11 +12,11 @@
       --glass-border: rgba(255, 255, 255, 0.6);
       --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; outline: none; }
-    
-    body { 
-      font-family: "Manrope", sans-serif; 
+
+    body {
+      font-family: "Manrope", sans-serif;
       background: linear-gradient(135deg, #e0eaff 0%, #f4f6fb 100%);
       color: var(--black);
       min-height: 100vh;
@@ -32,7 +32,7 @@
       transition: opacity 0.8s ease 0.4s, visibility 0s ease 1.2s;
     }
     .loader.hidden { opacity: 0; visibility: hidden; }
-    
+
     .loader-logo {
       display: flex; gap: 4px;
       font-family: "Unbounded", sans-serif; font-size: 40px; font-weight: 800;
@@ -57,23 +57,23 @@
     }
 
     /* ---------- HEADER ---------- */
-    .header { 
-      background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(10px); 
-      color: var(--white); padding: 20px 0; position: sticky; top: 0; z-index: 50; 
+    .header {
+      background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(10px);
+      color: var(--white); padding: 20px 0; position: sticky; top: 0; z-index: 50;
       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     }
     .header-inner { display: flex; justify-content: space-between; align-items: center; }
-    
+
     .logo { font-family: "Unbounded", sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.08em; }
-    
+
     .nav { display: flex; gap: 15px; align-items: center; }
-    
+
     .home-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.1); transition: background 0.2s, transform 0.2s; }
     .home-icon:hover { background: var(--blue); transform: translateY(-2px); }
     .home-icon svg { width: 22px; height: 22px; color: var(--white); }
-    
-    .cart-btn { 
-      background: var(--blue); color: var(--white); padding: 12px 24px; border-radius: 12px; 
+
+    .cart-btn {
+      background: var(--blue); color: var(--white); padding: 12px 24px; border-radius: 12px;
       font-weight: 800; display: flex; align-items: center; gap: 10px; cursor: pointer; border: none;
       transition: transform 0.2s, background 0.2s; font-size: 15px;
     }
@@ -84,12 +84,13 @@
     .scroll-wrapper {
       padding: 40px 0;
       overflow-x: auto;
+      overflow-y: visible;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .scroll-wrapper::-webkit-scrollbar { display: none; }
-    
+
     .products-track {
       display: flex;
       gap: 20px;
@@ -98,50 +99,50 @@
     }
 
     /* Квадратные карточки */
-    .product-card { 
+    .product-card {
       width: 260px;
       height: 380px;
       scroll-snap-align: center;
-      background: var(--glass-bg); 
+      background: var(--glass-bg);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
-      border-radius: 24px; 
-      padding: 24px; 
+      border-radius: 24px;
+      padding: 24px;
       box-shadow: 0 15px 35px rgba(12, 35, 95, 0.05);
-      text-align: center; 
+      text-align: center;
       transition: transform 0.3s var(--ease), box-shadow 0.3s, background 0.3s;
       display: flex; flex-direction: column; justify-content: space-between;
       cursor: pointer;
       position: relative;
-      overflow: hidden;
+      overflow: visible; /* ВАЖНО: было hidden — резало выпадашку */
     }
-    
-    .product-card:hover { 
-      transform: translateY(-5px); 
-      box-shadow: 0 25px 50px rgba(12, 35, 95, 0.12); 
-      background: rgba(255, 255, 255, 0.9); 
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(12, 35, 95, 0.12);
+      background: rgba(255, 255, 255, 0.9);
     }
-    
-    .product-img { 
-      width: 140px; height: 140px; margin: 0 auto 15px; 
+
+    .product-img {
+      width: 140px; height: 140px; margin: 0 auto 15px;
       background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(240,244,255,0.5));
-      border-radius: 24px; display: flex; align-items: center; justify-content: center; 
+      border-radius: 24px; display: flex; align-items: center; justify-content: center;
       font-size: 50px; box-shadow: inset 0 0 20px rgba(255,255,255,0.5);
       border: 1px solid rgba(255,255,255,0.8);
       overflow: hidden;
     }
     .product-img img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
-    
+
     .product-info {
       display: flex;
       flex-direction: column;
       flex-grow: 1;
       justify-content: center;
     }
-    
+
     .product-title { font-family: "Unbounded", sans-serif; font-size: 16px; margin-bottom: 8px; line-height: 1.2; }
     .product-price { font-size: 20px; font-weight: 800; color: var(--blue); margin-bottom: 15px; }
-    
+
     .discount-badge {
       background: #e6f0ff; color: var(--blue); font-weight: 800; font-size: 11px;
       padding: 6px 12px; border-radius: 8px; margin-bottom: 15px; display: inline-block;
@@ -175,7 +176,7 @@
       transition: transform 0.3s;
     }
     .custom-select-wrap.open .custom-select-trigger::after { transform: rotate(180deg); }
-    
+
     .custom-options {
       position: absolute;
       top: calc(100% + 5px);
@@ -188,7 +189,9 @@
       visibility: hidden;
       transform: translateY(-10px);
       transition: 0.3s;
-      overflow: hidden;
+      overflow-y: auto;
+      max-height: 240px;
+      -webkit-overflow-scrolling: touch;
     }
     .custom-select-wrap.open .custom-options {
       opacity: 1;
@@ -206,23 +209,23 @@
     .custom-option:last-child { border-bottom: none; }
     .custom-option:hover { background: #f4f6fb; color: var(--blue); }
     .custom-option.selected { background: #e6f0ff; color: var(--blue); font-weight: 800; }
-    
-    .qty-controls { 
+
+    .qty-controls {
       display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px;
       background: rgba(255,255,255,0.6); border-radius: 12px; padding: 4px; width: fit-content; margin: 0 auto 15px auto;
       border: 1px solid rgba(0,0,0,0.05);
     }
-    .qty-btn { 
-      width: 32px; height: 32px; border: none; background: var(--white); 
+    .qty-btn {
+      width: 32px; height: 32px; border: none; background: var(--white);
       font-size: 18px; cursor: pointer; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
       transition: background 0.2s, transform 0.1s;
       display: flex; align-items: center; justify-content: center;
     }
     .qty-btn:active { transform: scale(0.9); }
     .qty-input { width: 30px; text-align: center; font-size: 15px; font-weight: 700; border: none; background: transparent; }
-    
-    .add-to-cart { 
-      width: 100%; padding: 14px; background: var(--blue); color: var(--white); 
+
+    .add-to-cart {
+      width: 100%; padding: 14px; background: var(--blue); color: var(--white);
       border: none; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px;
       transition: background 0.2s, transform 0.2s;
     }
@@ -235,7 +238,7 @@
       opacity: 0; visibility: hidden; transition: 0.3s; z-index: 200;
     }
     .modal-overlay.active { opacity: 1; visibility: visible; }
-    
+
     .modal-content {
       background: var(--white); border-radius: 24px; width: 90%; max-width: 800px;
       display: flex; flex-direction: column; overflow: hidden;
@@ -243,7 +246,7 @@
       position: relative;
     }
     .modal-overlay.active .modal-content { transform: translateY(0); }
-    
+
     .modal-close {
       position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.05); border: none;
       width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 24px;
@@ -251,14 +254,23 @@
       transition: background 0.2s;
     }
     .modal-close:hover { background: rgba(0,0,0,0.1); }
-    
+
+    /* Кнопка "назад в каталог" */
+    .modal-back {
+      position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.05); border: none;
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; z-index: 10;
+      transition: background 0.2s;
+    }
+    .modal-back:hover { background: rgba(0,0,0,0.12); }
+
     .modal-body { display: flex; flex-direction: column; }
     @media(min-width: 768px) {
       .modal-body { flex-direction: row; }
       .modal-img-wrap { width: 50%; background: #f4f6fb; display: flex; align-items: center; justify-content: center; padding: 40px; }
       .modal-info { width: 50%; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
     }
-    
+
     .modal-img { max-width: 100%; height: auto; border-radius: 12px; }
     .modal-info h2 { font-family: "Unbounded", sans-serif; font-size: 26px; margin-bottom: 10px; line-height: 1.2; }
     .modal-info .price { font-size: 24px; font-weight: 800; color: var(--blue); margin-bottom: 20px; }
@@ -267,22 +279,24 @@
     /* ---------- CART ---------- */
     .cart-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); display: none; justify-content: flex-end; z-index: 100; opacity: 0; transition: opacity 0.3s; }
     .cart-modal.active { display: flex; opacity: 1; }
-    
-    .cart-content { 
-      background: var(--white); width: 400px; max-width: 100%; height: 100%; 
-      padding: 30px; display: flex; flex-direction: column; 
+
+    .cart-content {
+      background: var(--white); width: 400px; max-width: 100%; height: 100%;
+      padding: 30px; display: flex; flex-direction: column;
       transform: translateX(100%); transition: transform 0.4s var(--ease);
       box-shadow: -10px 0 30px rgba(0,0,0,0.1);
     }
     .cart-modal.active .cart-content { transform: translateX(0); }
-    
+
     .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
     .close-cart { background: none; border: none; font-size: 32px; cursor: pointer; color: var(--gray); }
-    
+
     .cart-items { flex-grow: 1; overflow-y: auto; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; font-size: 15px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; font-size: 15px; }
+    .cart-item-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .cart-item-qty .qty-btn { width: 26px; height: 26px; font-size: 15px; }
     .remove-item { background: none; border: none; color: #ff4d4d; font-size: 20px; cursor: pointer; margin-left: 10px; }
-    
+
     .cart-total { font-size: 22px; font-weight: 800; margin: 20px 0; display: flex; justify-content: space-between; border-top: 2px solid #eee; padding-top: 20px; }
     .discount-row { font-size: 14px; color: var(--blue); font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; }
     .checkout-btn { background: var(--black); color: var(--white); padding: 18px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; width: 100%; transition: background 0.2s; font-size: 16px; }
@@ -296,8 +310,21 @@
     .form-group input { width: 100%; padding: 16px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-family: inherit; background: var(--white); transition: border-color 0.2s; }
     .form-group input:focus { outline: none; border-color: var(--blue); }
     .form-group input.error { border-color: #ff4d4d; background-color: #fff0f0; }
-    
+
     .submit-order { background: var(--blue); color: var(--white); padding: 18px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; width: 100%; margin-top: 20px; font-size: 16px; }
+
+    /* ---------- MOBILE FIX для выпадашки пробников ---------- */
+    @media (max-width: 560px) {
+      .custom-select-wrap { z-index: 50; }
+      .custom-options {
+        top: auto;
+        bottom: calc(100% + 5px); /* открывается вверх, чтобы не уходить за экран */
+        max-height: 50vh;
+        overflow-y: auto;
+      }
+      .product-card { overflow: visible; }
+      .scroll-wrapper { overflow-x: auto; overflow-y: visible; }
+    }
   </style>
 </head>
 <body>
@@ -331,7 +358,7 @@
     <!-- ГОРИЗОНТАЛЬНАЯ ЛЕНТА ТОВАРОВ -->
     <div class="scroll-wrapper" id="productsView">
       <div class="products-track">
-        
+
         <!-- Карточка 1 (Банка) -->
         <div class="product-card" onclick="openModal('can')">
           <div class="product-img">🍫</div>
@@ -355,7 +382,7 @@
             <h3 class="product-title">Пробник</h3>
             <div class="product-price">от 100 ₽</div>
           </div>
-          
+
           <!-- Кастомный селект -->
           <div class="custom-select-wrap" id="sampleSelect" onclick="event.stopPropagation(); toggleSelect(event)">
             <div class="custom-select-trigger">
@@ -368,7 +395,7 @@
             </div>
           </div>
           <input type="hidden" id="sample-type" value="1">
-          
+
           <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('sample')">В корзину</button>
         </div>
 
@@ -389,38 +416,36 @@
     <!-- ФОРМА ОФОРМЛЕНИЯ -->
     <div class="checkout-section container" id="checkoutView">
       <h2 style="font-family: 'Unbounded'; margin-bottom: 30px; text-align: center;">Оформление заказа</h2>
-      
-      <!-- ВАЖНО: Замени ТВОЙ_КОД_ИЗ_FORMSPREE на реальный код из твоего кабинета Formspree -->
+
       <form id="orderForm" action="https://formspree.io/f/xeagwoqo" method="POST">
-        
+
         <input type="hidden" name="Заказ" id="hiddenOrder" value="">
         <input type="hidden" name="Итоговая сумма" id="hiddenTotal" value="">
-        
+
         <div class="form-group">
           <label>ФИО</label>
-          <input type="text" name="name" id="input-name" required 
+          <input type="text" name="name" id="input-name" required
                  placeholder="Иванов Иван Иванович"
                  pattern="^[А-Яа-яЁёA-Za-z]+\s+[А-Яа-яЁёA-Za-z]+(\s+[А-Яа-яЁёA-Za-z]+)?$"
                  title="Введите имя и фамилию (например, Иванов Иван)">
         </div>
         <div class="form-group">
           <label>Номер телефона</label>
-          <input type="tel" name="phone" id="input-phone" required 
+          <input type="tel" name="phone" id="input-phone" required
                  placeholder="+7 999 999-99-99"
-               
                  title="Введите номер в формате +79999999999"
                  maxlength="18" value="+7 ">
         </div>
         <div class="form-group">
           <label>Email</label>
-          <input type="email" name="email" id="input-email" required 
+          <input type="email" name="email" id="input-email" required
                  placeholder="mail@example.com"
                  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
                  title="Введите корректный email">
         </div>
         <div class="form-group">
           <label>Адрес проживания</label>
-          <input type="text" name="address" id="input-address" required 
+          <input type="text" name="address" id="input-address" required
                  placeholder="Город, улица, дом, квартира"
                  pattern="^[А-Яа-яЁёA-Za-z0-9\s\.,\-\/]+$"
                  minlength="5"
@@ -434,6 +459,7 @@
   <!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
   <div class="modal-overlay" id="productModal" onclick="closeModal(event)">
     <div class="modal-content">
+      <button class="modal-back" onclick="closeModal(event)" title="Назад в каталог">←</button>
       <button class="modal-close" onclick="closeModal(event)">×</button>
       <div class="modal-body">
         <div class="modal-img-wrap">
@@ -457,12 +483,12 @@
         <button class="close-cart" id="closeCart">&times;</button>
       </div>
       <div class="cart-items" id="cartItems"></div>
-      
+
       <div id="discountInfo" style="display: none;" class="discount-row">
         <span>Скидка за объем:</span>
         <span id="discountAmount">0 ₽</span>
       </div>
-      
+
       <div class="cart-total">
         <span>Итого:</span>
         <span id="cartTotal">0 ₽</span>
@@ -479,9 +505,10 @@
     });
 
     // ---------- ЛОГИКА МАГАЗИНА ----------
-    const prices = { can: 2600, sample: 0 }; 
+    const prices = { can: 2600, sample: 0 };
     let cart = JSON.parse(localStorage.getItem('shelterCart')) || { can: 0, sample: 0, samplePrice: 0 };
     const MAX_SAMPLES = 10;
+    const SAMPLE_PRICES = { 1: 100, 5: 450, 10: 900 };
 
     const productData = {
       can: {
@@ -505,7 +532,7 @@
       document.getElementById('modalPrice').innerText = data.price;
       document.getElementById('modalDesc').innerText = data.desc;
       document.getElementById('modalImg').src = data.img;
-      
+
       const btn = document.getElementById('modalBtn');
       btn.innerText = "Добавить в корзину";
       btn.onclick = (e) => { addToCart(type); closeModal(e); };
@@ -514,7 +541,9 @@
     }
 
     function closeModal(e) {
-      if (e && e.target !== e.currentTarget && e.target.className !== 'modal-close') return;
+      if (e && e.target !== e.currentTarget &&
+          !e.target.classList.contains('modal-close') &&
+          !e.target.classList.contains('modal-back')) return;
       document.getElementById('productModal').classList.remove('active');
     }
 
@@ -526,39 +555,34 @@
     }
 
     function selectSample(el, val) {
-      // Обновляем текст
       document.getElementById('sampleTriggerText').innerText = el.innerText;
-      // Обновляем скрытый инпут
       document.getElementById('sample-type').value = val;
-      // Меняем активный класс
       document.querySelectorAll('.custom-option').forEach(opt => opt.classList.remove('selected'));
       el.classList.add('selected');
-      // Закрываем меню
       document.getElementById('sampleSelect').classList.remove('open');
     }
 
-    // Закрываем селект при клике в любое другое место
     document.addEventListener('click', () => {
       document.getElementById('sampleSelect').classList.remove('open');
     });
 
     // ---------- КОРЗИНА ----------
+    function calcCanDiscount(canQty) {
+      // 2 банки = 5000 (скидка 200), от 3 банок = 15%
+      if (canQty === 2) return 200;
+      if (canQty > 2) return Math.round(canQty * prices.can * 0.15);
+      return 0;
+    }
+
     function updateCartUI() {
       let totalCount = cart.can + cart.sample;
-      let total = 0;
-      let discount = 0;
-
-      if (cart.can > 0) {
-        let canPrice = cart.can * prices.can;
-        if (cart.can >= 2) discount = Math.floor(cart.can / 2) * 200;
-        total += canPrice;
-      }
-      if (cart.sample > 0) total += cart.samplePrice;
-      total -= discount;
+      let canSubtotal = cart.can * prices.can;
+      let discount = calcCanDiscount(cart.can);
+      let total = canSubtotal - discount + cart.samplePrice;
 
       document.getElementById('cartCount').innerText = totalCount;
       document.getElementById('cartTotal').innerText = total.toLocaleString('ru-RU') + ' ₽';
-      
+
       const discountInfo = document.getElementById('discountInfo');
       if (discount > 0) {
         discountInfo.style.display = 'flex';
@@ -566,36 +590,59 @@
       } else {
         discountInfo.style.display = 'none';
       }
-      
+
       const cartItems = document.getElementById('cartItems');
       cartItems.innerHTML = '';
-      
+
       if (cart.can > 0) {
         cartItems.innerHTML += `
           <div class="cart-item">
-            <span>Протеин (${cart.can} шт.)</span>
-            <div><span>${(cart.can * prices.can).toLocaleString('ru-RU')} ₽</span>
-            <button class="remove-item" onclick="removeItem('can')">&times;</button></div>
+            <div>
+              <div style="font-weight:700;">Протеин</div>
+              <div class="cart-item-qty">
+                <button class="qty-btn" onclick="cartChangeQty('can', -1)">−</button>
+                <span>${cart.can} шт.</span>
+                <button class="qty-btn" onclick="cartChangeQty('can', 1)">+</button>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:800;">${(cart.can * prices.can).toLocaleString('ru-RU')} ₽</div>
+              <button class="remove-item" onclick="removeItem('can')">&times;</button>
+            </div>
           </div>`;
       }
-      
+
       if (cart.sample > 0) {
         cartItems.innerHTML += `
           <div class="cart-item">
-            <span>Пробники (${cart.sample} шт.)</span>
-            <div><span>${cart.samplePrice.toLocaleString('ru-RU')} ₽</span>
-            <button class="remove-item" onclick="removeItem('sample')">&times;</button></div>
+            <div>
+              <div style="font-weight:700;">Пробники</div>
+              <div class="cart-item-qty"><span>${cart.sample} шт.</span></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:800;">${cart.samplePrice.toLocaleString('ru-RU')} ₽</div>
+              <button class="remove-item" onclick="removeItem('sample')">&times;</button>
+            </div>
           </div>`;
       }
-      
+
       if (totalCount === 0) {
         cartItems.innerHTML = '<p style="color: gray; text-align: center; margin-top: 20px;">Корзина пуста</p>';
       }
       localStorage.setItem('shelterCart', JSON.stringify(cart));
     }
 
+    function cartChangeQty(type, delta) {
+      if (type === 'can') {
+        const next = cart.can + delta;
+        if (next < 1) { removeItem('can'); return; }
+        cart.can = next;
+      }
+      updateCartUI();
+    }
+
     function changeQty(type, delta) {
-      if (type === 'sample') return; 
+      if (type === 'sample') return;
       let input = document.getElementById('qty-' + type);
       let newVal = parseInt(input.value) + delta;
       if (newVal >= 1 && newVal <= 99) input.value = newVal;
@@ -606,7 +653,7 @@
         let qty = parseInt(document.getElementById('qty-can').value);
         cart.can += qty;
         document.getElementById('qty-can').value = 1;
-      } 
+      }
       else if (type === 'sample') {
         let qty = parseInt(document.getElementById('sample-type').value);
         if (cart.sample + qty > MAX_SAMPLES) {
@@ -614,9 +661,7 @@
           return;
         }
         cart.sample += qty;
-        if (qty === 1) cart.samplePrice += 100;
-        if (qty === 5) cart.samplePrice += 450;
-        if (qty === 10) cart.samplePrice += 900;
+        cart.samplePrice += SAMPLE_PRICES[qty] || qty * 100;
       }
       updateCartUI();
       const cartBtn = document.getElementById('openCart');
@@ -631,12 +676,14 @@
     }
 
     // ---------- НАСТРОЙКИ ----------
-    const YM_ID = 0; // потом впишешь номер счётчика Метрики
+    const YM_ID = 0;
     const PAYMENT_LINKS = { 2600: '', 5000: '', 100: '', 450: '', 900: '' };
     function reachGoal(name){ if (window.ym && YM_ID) ym(YM_ID, 'reachGoal', name); }
 
     function getCartTotal(){
-      return cart.can * prices.can + cart.samplePrice - Math.floor(cart.can / 2) * 200;
+      let canSubtotal = cart.can * prices.can;
+      let discount = calcCanDiscount(cart.can);
+      return canSubtotal - discount + cart.samplePrice;
     }
     function orderText(){
       const p = [];
@@ -645,7 +692,7 @@
       return p.join(' + ');
     }
 
-    // ---------- КОРЗИНА ----------
+    // ---------- КОРЗИНА (панель) ----------
     const cartModal = document.getElementById('cartModal');
     function openCartPanel(){
       cartModal.style.display = 'flex';
