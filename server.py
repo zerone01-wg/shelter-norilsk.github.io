@@ -1,5 +1,6 @@
 import os
 import json
+import time
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -40,7 +41,7 @@ def get_total(cans, sample_price):
     return base - calculate_discount(cans)
 
 @app.post("/api/create-order")
-async def create_order(req: OrderRequest):
+async def create_order(req: dict):
     cans = len([i for i in req.items if i.get('name') == 'Протеин SHELTER'])
     
     total_amount = get_total(cans, req.sample_price)
