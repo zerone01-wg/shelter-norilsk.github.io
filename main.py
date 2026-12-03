@@ -10,7 +10,7 @@ from email.mime.multipart import MIMEMultipart
 from dotenv import load_dotenv
 
 load_dotenv()
-app = FastAPI()
+app = FastAPI(debug=True)
 
 # Переменные окружения (проверь названия!)
 TB_TERMINAL_KEY = os.getenv('TB_TERMINAL_KEY')  # Ключ терминала (не ID!)
