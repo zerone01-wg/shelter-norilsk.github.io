@@ -1,6 +1,7 @@
 import os
 import hashlib
 import time
+import ssl
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import aiohttp
@@ -101,7 +102,16 @@ async def create_order(req: OrderRequest):
         }]
     }
 
-    async with aiohttp.ClientSession() as session:
+        # Создаём SSL-контекст с сертификатами Минцифры
+    ssl_context = ssl.create_default_context()
+    ssl_context.load_verify_locations(cafile="russian_trusted_root_ca_pem.crt")
+    ssl_context.load_verify_locations(cafile="russian_trusted_sub_ca_pem.crt")
+    
+    # Создаём коннектор, который будет использовать эти сертификаты
+    connector = aiohttp.TCPConnector(ssl=ssl_context)
+    
+    # Создаём сессию с нашим коннектором
+    async with aiohttp.ClientSession(connector=connector) as session:
         async with session.post(
             "https://securepay.tinkoff.ru/v2/Init",
             json=payload
