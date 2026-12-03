@@ -85,22 +85,21 @@ async def create_order(req: OrderRequest):
         "FailURL": f"{SITE_URL}/fail",
     }
 
-    # Генерируем токен для этого запроса
+      # Генерируем токен для этого запроса
     payload["Token"] = generate_token(payload, TB_PASSWORD)
 
-    # Добавляем чек (уже после генерации токена!)
-    # ВАЖНО: Для тестового терминала чек можно не передавать, но для боевого он нужен.
-    payload["Receipt"] = {
-        "Email": req.email,
-        "Taxation": "usn_income",  # Проверь свою систему налогообложения
-        "Items": [{
-            "Name": "Протеин SHELTER",
-            "Price": 260000,  # 2600 руб. в копейках
-            "Quantity": cans,
-            "Amount": 260000 * cans,
-            "Tax": "none"
-        }]
-    }
+    # ВРЕМЕННО УБРАНО ДЛЯ ТЕСТА: чек (Receipt)
+    # payload["Receipt"] = {
+    #     "Email": req.email,
+    #     "Taxation": "usn_income",
+    #     "Items": [{
+    #         "Name": "Протеин SHELTER",
+    #         "Price": 260000,
+    #         "Quantity": cans,
+    #         "Amount": 260000 * cans,
+    #         "Tax": "none"
+    #     }]
+    # }
 
         # Создаём SSL-контекст с сертификатами Минцифры
     ssl_context = ssl.create_default_context()
