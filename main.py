@@ -15,6 +15,23 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = FastAPI(debug=True)
+from fastapi.middleware.cors import CORSMiddleware
+
+# Разрешаем твоему сайту обращаться к серверу
+origins = [
+    "https://xn--e1aarvi7a.shop",      # Твой сайт (Punycode)
+    "https://шелтер.shop",             # Твой сайт (кириллица, на всякий случай)
+    "http://localhost:3000",          # Для локальной разработки (если нужно)
+    "http://127.0.0.1:5500",          # Для локальной разработки (если нужно)
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],              # Разрешаем все методы (GET, POST и т.д.)
+    allow_headers=["*"],              # Разрешаем все заголовки
+)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
