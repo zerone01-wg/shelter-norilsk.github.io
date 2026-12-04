@@ -137,19 +137,17 @@ async def create_order(req: OrderRequest):
     except Exception as e:
         print(f"CRITICAL ERROR: {e}")
         raise HTTPException(status_code=500, detail=str(e))
-        @app.post("/api/tbank-webhook")
+       @app.post("/api/tbank-webhook")
 async def tbank_webhook(request: Request):
     try:
         data = await request.json()
-        # Т-Банк присылает статус CONFIRMED при успешной оплате [citation:3][citation:7]
+        print(f"Получен вебхук от Т-Банка: {data}")
+        
         if data.get("Status") == "CONFIRMED":
             order_id = data.get("OrderId")
-            amount = data.get("Amount", 0) / 100  # Переводим копейки в рубли
-            # Email Т-Банк в вебхуке не присылает, но мы можем найти его по OrderId в базе (если бы она была)
-            # Пока просто отправим то, что есть
-            await send_telegram_notification(order_id, amount, "см. заказ")
+            amount = data.get("Amount", 0) / 100
+            await send_telegram_notification(order_id, amount, "Клиент")
             
-        # Важно: Т-Банк ждёт ответ "OK" [citation:8][citation:11]
         return "OK"
     except Exception as e:
         print(f"Webhook error: {e}")
