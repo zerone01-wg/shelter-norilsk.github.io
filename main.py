@@ -1,6 +1,8 @@
 import os
 import time
 import ssl
+from fastapi import Request
+import httpx # Для отправки запросов в Telegram
 import hashlib
 import traceback
 from fastapi import FastAPI, Request, HTTPException
@@ -24,7 +26,8 @@ TB_TERMINAL_KEY = os.getenv('TB_TERMINAL_KEY')
 TB_PASSWORD = os.getenv('TB_PASSWORD')
 RESEND_API_KEY = os.getenv('RESEND_API_KEY') # <-- НОВАЯ ПЕРЕМЕННАЯ
 SITE_URL = os.getenv('SITE_URL', 'http://localhost:8000')
-
+TG_BOT_TOKEN = os.getenv('TG_BOT_TOKEN')
+TG_CHAT_ID = os.getenv('TG_CHAT_ID')
 # Инициализация Resend
 resend.api_key = RESEND_API_KEY
 
@@ -117,6 +120,23 @@ async def create_order(req: OrderRequest):
     except Exception as e:
         print(f"CRITICAL ERROR: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+        @app.post("/api/tbank-webhook")
+async def tbank_webhook(request: Request):
+    try:
+        data = await request.json()
+        # Т-Банк присылает статус CONFIRMED при успешной оплате [citation:3][citation:7]
+        if data.get("Status") == "CONFIRMED":
+            order_id = data.get("OrderId")
+            amount = data.get("Amount", 0) / 100  # Переводим копейки в рубли
+            # Email Т-Банк в вебхуке не присылает, но мы можем найти его по OrderId в базе (если бы она была)
+            # Пока просто отправим то, что есть
+            await send_telegram_notification(order_id, amount, "см. заказ")
+            
+        # Важно: Т-Банк ждёт ответ "OK" [citation:8][citation:11]
+        return "OK"
+    except Exception as e:
+        print(f"Webhook error: {e}")
+        return "OK"
 
 # НОВАЯ ФУНКЦИЯ ОТПРАВКИ ЧЕРЕЗ RESEND
 async def send_email_resend(to_email, link, amount):
@@ -136,3 +156,15 @@ async def send_email_resend(to_email, link, amount):
         print(f"Resend email sent: {email}")
     except Exception as e:
         print(f"Resend email error: {e}")
+async def send_telegram_notification(order_id, amount, email):
+    if not TG_BOT_TOKEN or not TG_CHAT_ID:
+        print("Telegram credentials not set")
+        return
+    text = f"🎉 *Оплачен заказ!*\n\nЗаказ: `{order_id}`\nСумма: *{amount} ₽*\nEmail: {email}"
+    url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
+    async with httpx.AsyncClient() as client:
+        await client.post(url, json={
+            "chat_id": TG_CHAT_ID,
+            "text": text,
+            "parse_mode": "Markdown"
+        })
