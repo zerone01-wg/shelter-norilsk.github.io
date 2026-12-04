@@ -122,7 +122,7 @@ async def create_order(req: OrderRequest):
 async def send_email_resend(to_email, link, amount):
     try:
         params: resend.Emails.SendParams = {
-            "from": "SHELTER <onboarding@resend.dev>", # На бесплатном тарифе отправитель должен быть таким
+            "from": "SHELTER <noreply@xn--e1aarvi7a.shop>", # На бесплатном тарифе отправитель должен быть таким
             "to": [to_email],
             "subject": f'Оплата заказа SHELTER на {amount} ₽',
             "html": f"""
