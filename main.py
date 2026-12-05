@@ -90,16 +90,20 @@ async def create_order(req: OrderRequest):
 
         payload["Token"] = generate_token(payload, TB_PASSWORD)
 
-        # Чек
+                # Считаем сумму для чека с учётом скидки
+        receipt_amount = total_rub * 100  # Итоговая сумма в копейках (уже со скидкой)
+        
         payload["Receipt"] = {
             "Email": req.email,
             "Taxation": "usn_income",
             "Items": [{
-                "Name": "Протеин SHELTER",
-                "Price": 260000,
-                "Quantity": cans,
-                "Amount": 260000 * cans,
-                "Tax": "none"
+                "Name": "SHELTER",
+                "Price": 260000,           # Цена за 1 шт (справочно)
+                "Quantity": cans,          # Количество
+                "Amount": receipt_amount,  # Сумма с учётом скидки (ВАЖНО!)
+                "Tax": "none",
+                "PaymentMethod": "full_prepayment",
+                "PaymentObject": "commodity"
             }]
         }
 
