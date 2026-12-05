@@ -84,8 +84,8 @@ async def create_order(req: OrderRequest):
             "OrderId": order_id,
             "Description": f"Заказ SHELTER: {cans} банок",
             # Возвращаем клиента на твой сайт со статусом
-            "SuccessURL": f"{SITE_URL}/?order_id={order_id}",
-            "FailURL": f"{SITE_URL}/?fail={order_id}",
+            "SuccessURL": f"{SITE_URL}/?order_id=${{OrderId}}",
+            "FailURL": f"{SITE_URL}/?fail=${{OrderId}}",
         }
 
         payload["Token"] = generate_token(payload, TB_PASSWORD)
