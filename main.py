@@ -1,51 +1,40 @@
 import os
 import time
 import ssl
-from fastapi import Request
-import httpx # Для отправки запросов в Telegram
 import hashlib
 import traceback
 from fastapi import FastAPI, Request, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import aiohttp
-import resend # <-- НОВЫЙ ИМПОРТ
+import resend
+import httpx
 from dotenv import load_dotenv
 
 load_dotenv()
 
 app = FastAPI(debug=True)
-from fastapi.middleware.cors import CORSMiddleware
 
-# Разрешаем твоему сайту обращаться к серверу
-origins = [
-    "https://xn--e1aarvi7a.shop",      # Твой сайт (Punycode)
-    "https://шелтер.shop",             # Твой сайт (кириллица, на всякий случай)
-    "http://localhost:3000",          # Для локальной разработки (если нужно)
-    "http://127.0.0.1:5500",          # Для локальной разработки (если нужно)
-]
-
+# --- CORS (чтобы сайт мог отправлять запросы) ---
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"], # Для теста разрешаем всем, потом можно сузить до своего домена
     allow_credentials=True,
-    allow_methods=["*"],              # Разрешаем все методы (GET, POST и т.д.)
-    allow_headers=["*"],              # Разрешаем все заголовки
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
-@app.exception_handler(Exception)
-async def global_exception_handler(request: Request, exc: Exception):
-    traceback.print_exception(exc)
-    return JSONResponse(status_code=500, content={"detail": str(exc)})
-
-# Переменные окружения
+# --- Переменные окружения ---
 TB_TERMINAL_KEY = os.getenv('TB_TERMINAL_KEY')
 TB_PASSWORD = os.getenv('TB_PASSWORD')
-RESEND_API_KEY = os.getenv('RESEND_API_KEY') # <-- НОВАЯ ПЕРЕМЕННАЯ
-SITE_URL = os.getenv('SITE_URL', 'http://localhost:8000')
+RESEND_API_KEY = os.getenv('RESEND_API_KEY')
 TG_BOT_TOKEN = os.getenv('TG_BOT_TOKEN')
 TG_CHAT_ID = os.getenv('TG_CHAT_ID')
-# Инициализация Resend
+
+# Твои реальные ссылки на сайт (Punycode)
+SITE_URL = "https://xn--e1aarvi7a.shop"
+
 resend.api_key = RESEND_API_KEY
 
 class OrderRequest(BaseModel):
@@ -53,7 +42,7 @@ class OrderRequest(BaseModel):
     sample_qty: int
     sample_price: int
     email: str
-    name: str = "Не указано" # <-- Добавили
+    name: str = "Не указано"
     address: str = "Не указано"
 
 def calculate_discount(cans):
@@ -86,7 +75,6 @@ async def create_order(req: OrderRequest):
     try:
         cans = len([i for i in req.items if i.get('name') == 'Протеин SHELTER'])
         total_rub = get_total(cans, req.sample_price)
-        
         amount_kopecks = total_rub * 100
         order_id = f"SH-{int(time.time())}"
 
@@ -95,13 +83,14 @@ async def create_order(req: OrderRequest):
             "Amount": amount_kopecks,
             "OrderId": order_id,
             "Description": f"Заказ SHELTER: {cans} банок",
-            "SuccessURL": "https://xn--e1aarvi7a.shop/?status=success",
-            "FailURL": "https://xn--e1aarvi7a.shop/?status=fail",
+            # Возвращаем клиента на твой сайт со статусом
+            "SuccessURL": f"{SITE_URL}/?status=success",
+            "FailURL": f"{SITE_URL}/?status=fail",
         }
 
         payload["Token"] = generate_token(payload, TB_PASSWORD)
 
-        # Чек (оставляем, раз тестовый терминал его принимает)
+        # Чек
         payload["Receipt"] = {
             "Email": req.email,
             "Taxation": "usn_income",
@@ -121,15 +110,11 @@ async def create_order(req: OrderRequest):
         timeout = aiohttp.ClientTimeout(total=15)
 
         async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
-            async with session.post(
-                "https://securepay.tinkoff.ru/v2/Init",
-                json=payload
-            ) as resp:
+            async with session.post("https://securepay.tinkoff.ru/v2/Init", json=payload) as resp:
                 data = await resp.json()
                 
                 if data.get("Success") and data.get("PaymentURL"):
                     payment_url = data["PaymentURL"]
-                    # Вызываем новую асинхронную функцию отправки
                     await send_email_resend(req.email, payment_url, total_rub)
                     return {"payment_link": payment_url}
                 else:
@@ -139,29 +124,32 @@ async def create_order(req: OrderRequest):
     except Exception as e:
         print(f"CRITICAL ERROR: {e}")
         raise HTTPException(status_code=500, detail=str(e))
-      
-    
+
 @app.post("/api/tbank-webhook")
 async def tbank_webhook(request: Request):
     try:
         data = await request.json()
-        print(f"Получен вебхук от Т-Банка: {data}")
+        print(f"!!! ВЕБХУК: {data}")
         
-        if data.get("Status") == "CONFIRMED":
-            order_id = data.get("OrderId")
+        status = data.get("Status")
+        if status in ["CONFIRMED", "AUTHORIZED"]:
+            order_id = data.get("OrderId", "Неизвестно")
             amount = data.get("Amount", 0) / 100
-            await send_telegram_notification(order_id, amount, "Клиент")
+            await send_telegram_notification(order_id, amount, "✅ Успешная оплата!")
+        elif status in ["REJECTED", "CANCELED"]:
+            order_id = data.get("OrderId", "Неизвестно")
+            amount = data.get("Amount", 0) / 100
+            await send_telegram_notification(order_id, amount, f"❌ Ошибка: {status}")
             
         return "OK"
     except Exception as e:
         print(f"Webhook error: {e}")
         return "OK"
 
-# НОВАЯ ФУНКЦИЯ ОТПРАВКИ ЧЕРЕЗ RESEND
 async def send_email_resend(to_email, link, amount):
     try:
         params: resend.Emails.SendParams = {
-            "from": "SHELTER <noreply@xn--e1aarvi7a.shop>", # На бесплатном тарифе отправитель должен быть таким
+            "from": "SHELTER <noreply@xn--e1aarvi7a.shop>", # Твой домен в Punycode
             "to": [to_email],
             "subject": f'Оплата заказа SHELTER на {amount} ₽',
             "html": f"""
@@ -171,15 +159,15 @@ async def send_email_resend(to_email, link, amount):
                 <p>Ссылка действует 2 часа.</p>
             """
         }
-        email = await resend.Emails.send_async(params)
-        print(f"Resend email sent: {email}")
+        await resend.Emails.send_async(params)
+        print(f"Email sent to {to_email}")
     except Exception as e:
-        print(f"Resend email error: {e}")
-async def send_telegram_notification(order_id, amount, email):
+        print(f"Email error: {e}")
+
+async def send_telegram_notification(order_id, amount, status_text):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
-        print("Telegram credentials not set")
         return
-    text = f"🎉 *Оплачен заказ!*\n\nЗаказ: `{order_id}`\nСумма: *{amount} ₽*\nEmail: {email}"
+    text = f"🔔 *{status_text}*\n\nЗаказ: `{order_id}`\nСумма: *{amount} ₽*"
     url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
     async with httpx.AsyncClient() as client:
         await client.post(url, json={
