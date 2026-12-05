@@ -675,19 +675,25 @@
         checkPaymentStatus();
     });
 
-    function checkPaymentStatus() {
+        function checkPaymentStatus() {
         const urlParams = new URLSearchParams(window.location.search);
-        const status = urlParams.get('status');
         
-        if (status === 'success') {
+        // Если в ссылке есть order_id, значит это возврат после оплаты
+        if (urlParams.has('order_id')) {
             setTimeout(() => {
                 alert('🎉 Оплата успешно прошла! Шелл уже собирает твой заказ и скоро займется отправкой!');
+                
+                // Очищаем корзину
                 localStorage.removeItem('shelterCart');
                 cart = { can: 0, sample: 0, samplePrice: 0 };
-                updateCartUI();
+                if (typeof updateCartUI === 'function') updateCartUI(); 
+                
+                // Убираем параметры из URL
                 window.history.replaceState({}, document.title, window.location.pathname);
             }, 500);
-        } else if (status === 'fail') {
+        } 
+        // Если в ссылке есть fail, значит оплата не прошла
+        else if (urlParams.has('fail')) {
             setTimeout(() => {
                 alert('😢 Оплата не прошла. Попробуй еще раз или напиши нам в Telegram.');
                 window.history.replaceState({}, document.title, window.location.pathname);
