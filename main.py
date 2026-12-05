@@ -53,6 +53,8 @@ class OrderRequest(BaseModel):
     sample_qty: int
     sample_price: int
     email: str
+    name: str = "Не указано" # <-- Добавили
+    address: str = "Не указано"
 
 def calculate_discount(cans):
     discount = 0
@@ -93,8 +95,8 @@ async def create_order(req: OrderRequest):
             "Amount": amount_kopecks,
             "OrderId": order_id,
             "Description": f"Заказ SHELTER: {cans} банок",
-            "SuccessURL": f"{SITE_URL}/success",
-            "FailURL": f"{SITE_URL}/fail",
+            "SuccessURL": "https://xn--e1aarvi7a.shop/?status=success",
+            "FailURL": "https://xn--e1aarvi7a.shop/?status=fail",
         }
 
         payload["Token"] = generate_token(payload, TB_PASSWORD)
