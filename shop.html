@@ -679,7 +679,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         
         // Если в ссылке есть order_id, значит это возврат после оплаты
-        if (urlParams.has('order_id')) {
+        if (urlParams.has('order_id') || urlParams.has('OrderId')) {
             setTimeout(() => {
                 alert('🎉 Оплата успешно прошла! Шелл уже собирает твой заказ и скоро займется отправкой!');
                 
