@@ -39,10 +39,13 @@ resend.api_key = RESEND_API_KEY
 class OrderRequest(BaseModel):
     items: list
     sample_qty: int
-    sample_price: int
+    sample_price: int # Оставляем для совместимости, но сервер его игнорирует
     email: str
     name: str = "Не указано"
     address: str = "Не указано"
+
+# Защита от подмены цены: жестко задаем стоимость пробников на сервере
+SAMPLE_PRICES = {1: 100, 5: 450, 10: 900}
 
 def calculate_discount(cans):
     discount = 0
@@ -53,9 +56,17 @@ def calculate_discount(cans):
             discount += round(extra * 2600 * 0.15)
     return discount
 
-def get_total(cans, sample_price):
-    base = cans * 2600 + sample_price
-    return base - calculate_discount(cans)
+def get_total(cans, sample_qty):
+    base = cans * 2600
+    
+    # Сервер сам считает стоимость пробников, не доверяя фронтенду
+    sample_total = 0
+    if sample_qty in SAMPLE_PRICES:
+        sample_total = SAMPLE_PRICES[sample_qty]
+    elif sample_qty > 0:
+        sample_total = sample_qty * 100 # Если количество странное, считаем по 100 руб
+        
+    return base + sample_total - calculate_discount(cans)
 
 def generate_token(params: dict, password: str) -> str:
     token_data = {
@@ -77,7 +88,8 @@ async def create_order(req: OrderRequest):
         if cans == 0 and req.sample_qty == 0:
             raise HTTPException(status_code=400, detail="Корзина пуста. Добавьте товар.")
 
-        total_rub = get_total(cans, req.sample_price)
+        # Пересчитываем сумму на сервере (защита от взлома)
+        total_rub = get_total(cans, req.sample_qty)
         amount_kopecks = total_rub * 100
         order_id = f"SH-{int(time.time())}"
 
@@ -85,7 +97,6 @@ async def create_order(req: OrderRequest):
             "TerminalKey": TB_TERMINAL_KEY,
             "Amount": amount_kopecks,
             "OrderId": order_id,
-            # Передаем ФИО и Email в описании, чтобы потом вытащить их в вебхуке
             "Description": f"Заказ SHELTER. ФИО: {req.name}, Email: {req.email}",
             "SuccessURL": f"{SITE_URL}/?order_id=${{OrderId}}",
             "FailURL": f"{SITE_URL}/?fail=${{OrderId}}",
@@ -113,8 +124,10 @@ async def create_order(req: OrderRequest):
 
         # --- ПРОБНИКИ ---
         if req.sample_qty > 0:
-            sample_amount_kopecks = req.sample_price * 100
-            sample_price_per_item = (req.sample_price // req.sample_qty) * 100
+            # Берем цену из нашего защищенного словаря
+            sample_total_rub = SAMPLE_PRICES.get(req.sample_qty, req.sample_qty * 100)
+            sample_amount_kopecks = sample_total_rub * 100
+            sample_price_per_item = (sample_total_rub // req.sample_qty) * 100
 
             receipt_items.append({
                 "Name": "Пробники SHELTER",
@@ -122,7 +135,7 @@ async def create_order(req: OrderRequest):
                 "Quantity": req.sample_qty,
                 "Amount": sample_amount_kopecks,
                 "Tax": "none",
-                "PaymentMethod": "full_payment", # Для пробников - полный расчет
+                "PaymentMethod": "full_payment",
                 "PaymentObject": "commodity"
             })
 
