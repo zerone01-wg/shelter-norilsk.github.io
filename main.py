@@ -85,7 +85,8 @@ async def create_order(req: OrderRequest):
             "TerminalKey": TB_TERMINAL_KEY,
             "Amount": amount_kopecks,
             "OrderId": order_id,
-            "Description": f"Заказ SHELTER",
+            # Передаем ФИО и Email в описании, чтобы потом вытащить их в вебхуке
+            "Description": f"Заказ SHELTER. ФИО: {req.name}, Email: {req.email}",
             "SuccessURL": f"{SITE_URL}/?order_id=${{OrderId}}",
             "FailURL": f"{SITE_URL}/?fail=${{OrderId}}",
         }
@@ -94,6 +95,7 @@ async def create_order(req: OrderRequest):
 
         receipt_items = []
         
+        # --- БАНКИ ---
         if cans > 0:
             can_discount = calculate_discount(cans)
             can_total = (cans * 2600) - can_discount
@@ -109,6 +111,7 @@ async def create_order(req: OrderRequest):
                 "PaymentObject": "commodity"
             })
 
+        # --- ПРОБНИКИ ---
         if req.sample_qty > 0:
             sample_amount_kopecks = req.sample_price * 100
             sample_price_per_item = (req.sample_price // req.sample_qty) * 100
@@ -119,7 +122,7 @@ async def create_order(req: OrderRequest):
                 "Quantity": req.sample_qty,
                 "Amount": sample_amount_kopecks,
                 "Tax": "none",
-                "PaymentMethod": "full_prepayment",
+                "PaymentMethod": "full_payment", # Для пробников - полный расчет
                 "PaymentObject": "commodity"
             })
 
@@ -159,14 +162,14 @@ async def tbank_webhook(request: Request):
         print(f"!!! ВЕБХУК: {data}")
         
         status = data.get("Status")
+        order_id = data.get("OrderId", "Неизвестно")
+        amount = data.get("Amount", 0) / 100
+        description = data.get("Description", "Данные не переданы") 
+
         if status in ["CONFIRMED", "AUTHORIZED"]:
-            order_id = data.get("OrderId", "Неизвестно")
-            amount = data.get("Amount", 0) / 100
-            await send_telegram_notification(order_id, amount, "✅ Успешная оплата!")
+            await send_telegram_notification(order_id, amount, "✅ Успешная оплата!", description)
         elif status in ["REJECTED", "CANCELED"]:
-            order_id = data.get("OrderId", "Неизвестно")
-            amount = data.get("Amount", 0) / 100
-            await send_telegram_notification(order_id, amount, f"❌ Ошибка: {status}")
+            await send_telegram_notification(order_id, amount, f"❌ Ошибка: {status}", description)
             
         return "OK"
     except Exception as e:
@@ -191,14 +194,17 @@ async def send_email_resend(to_email, link, amount):
     except Exception as e:
         print(f"Email error: {e}")
 
-async def send_telegram_notification(order_id, amount, status_text):
+async def send_telegram_notification(order_id, amount, status_text, description):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
         return
-    # Очищаем токен и chat_id от возможных лишних пробелов и переносов строк
     token = str(TG_BOT_TOKEN).strip()
     chat_id = str(TG_CHAT_ID).strip()
     
-    text = f"🔔 *{status_text}*\n\nЗаказ: `{order_id}`\nСумма: *{amount} ₽*"
+    text = f"🔔 *{status_text}*\n\n" \
+           f"Заказ: `{order_id}`\n" \
+           f"Сумма: *{amount} ₽*\n\n" \
+           f"👤 *Детали:*\n{description}"
+           
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     async with httpx.AsyncClient() as client:
         await client.post(url, json={
