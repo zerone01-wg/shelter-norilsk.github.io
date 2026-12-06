@@ -16,10 +16,10 @@ load_dotenv()
 
 app = FastAPI(debug=True)
 
-# --- CORS (чтобы сайт мог отправлять запросы) ---
+# --- CORS ---
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Для теста разрешаем всем, потом можно сузить до своего домена
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -32,7 +32,6 @@ RESEND_API_KEY = os.getenv('RESEND_API_KEY')
 TG_BOT_TOKEN = os.getenv('TG_BOT_TOKEN')
 TG_CHAT_ID = os.getenv('TG_CHAT_ID')
 
-# Твои реальные ссылки на сайт (Punycode)
 SITE_URL = "https://xn--e1aarvi7a.shop"
 
 resend.api_key = RESEND_API_KEY
@@ -72,22 +71,16 @@ def generate_token(params: dict, password: str) -> str:
 
 @app.post("/api/create-order")
 async def create_order(req: OrderRequest):
-    @app.post("/api/create-order")
-async def create_order(req: OrderRequest):
     try:
-        # 1. Считаем банки и пробники
         cans = len([i for i in req.items if i.get('name') == 'Протеин SHELTER'])
         
-        # Если корзина вообще пуста, не даем создать платеж
         if cans == 0 and req.sample_qty == 0:
             raise HTTPException(status_code=400, detail="Корзина пуста. Добавьте товар.")
 
-        # 2. Считаем итоговую сумму (с учетом скидок)
         total_rub = get_total(cans, req.sample_price)
         amount_kopecks = total_rub * 100
         order_id = f"SH-{int(time.time())}"
 
-        # 3. Формируем базовый payload
         payload = {
             "TerminalKey": TB_TERMINAL_KEY,
             "Amount": amount_kopecks,
@@ -99,32 +92,24 @@ async def create_order(req: OrderRequest):
 
         payload["Token"] = generate_token(payload, TB_PASSWORD)
 
-        # 4. Формируем чек (Receipt) ПРАВИЛЬНО
         receipt_items = []
         
-        # --- БАНКИ ---
         if cans > 0:
-            # Считаем сумму для банок с учетом скидки (чтобы Price * Quantity = Amount)
-            # Если 2 банки за 5000, то Price = 2500, Quantity = 2, Amount = 5000
-            # Если 3 банки, то скидка 15% и т.д.
             can_discount = calculate_discount(cans)
-            can_total = (cans * 2600) - can_discount # Общая сумма за банки в рублях
-            can_price_per_item = can_total // cans   # Цена за 1 шт с учетом скидки
-            can_amount_kopecks = can_total * 100
+            can_total = (cans * 2600) - can_discount
+            can_price_per_item = can_total // cans
 
             receipt_items.append({
                 "Name": "Протеин SHELTER",
-                "Price": can_price_per_item * 100, # Цена в копейках
+                "Price": can_price_per_item * 100,
                 "Quantity": cans,
-                "Amount": can_amount_kopecks,      # Сумма в копейках
+                "Amount": can_total * 100,
                 "Tax": "none",
                 "PaymentMethod": "full_prepayment",
                 "PaymentObject": "commodity"
             })
 
-        # --- ПРОБНИКИ ---
         if req.sample_qty > 0:
-            # req.sample_price - это общая сумма за пробники в рублях
             sample_amount_kopecks = req.sample_price * 100
             sample_price_per_item = (req.sample_price // req.sample_qty) * 100
 
@@ -138,14 +123,12 @@ async def create_order(req: OrderRequest):
                 "PaymentObject": "commodity"
             })
 
-        # Добавляем чек в payload
         payload["Receipt"] = {
             "Email": req.email,
             "Taxation": "usn_income",
             "Items": receipt_items
         }
 
-        # 5. Отправляем запрос в Т-Банк
         ssl_context = ssl.create_default_context()
         ssl_context.load_verify_locations(cafile="russian_trusted_root_ca_pem.crt")
         ssl_context.load_verify_locations(cafile="russian_trusted_sub_ca_pem.crt")
@@ -193,7 +176,7 @@ async def tbank_webhook(request: Request):
 async def send_email_resend(to_email, link, amount):
     try:
         params: resend.Emails.SendParams = {
-            "from": "SHELTER <noreply@xn--e1aarvi7a.shop>", # Твой домен в Punycode
+            "from": "SHELTER <noreply@xn--e1aarvi7a.shop>",
             "to": [to_email],
             "subject": f'Оплата заказа SHELTER на {amount} ₽',
             "html": f"""
@@ -211,11 +194,15 @@ async def send_email_resend(to_email, link, amount):
 async def send_telegram_notification(order_id, amount, status_text):
     if not TG_BOT_TOKEN or not TG_CHAT_ID:
         return
+    # Очищаем токен и chat_id от возможных лишних пробелов и переносов строк
+    token = str(TG_BOT_TOKEN).strip()
+    chat_id = str(TG_CHAT_ID).strip()
+    
     text = f"🔔 *{status_text}*\n\nЗаказ: `{order_id}`\nСумма: *{amount} ₽*"
-    url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
     async with httpx.AsyncClient() as client:
         await client.post(url, json={
-            "chat_id": TG_CHAT_ID,
+            "chat_id": chat_id,
             "text": text,
             "parse_mode": "Markdown"
         })
