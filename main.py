@@ -72,41 +72,80 @@ def generate_token(params: dict, password: str) -> str:
 
 @app.post("/api/create-order")
 async def create_order(req: OrderRequest):
+    @app.post("/api/create-order")
+async def create_order(req: OrderRequest):
     try:
+        # 1. Считаем банки и пробники
         cans = len([i for i in req.items if i.get('name') == 'Протеин SHELTER'])
+        
+        # Если корзина вообще пуста, не даем создать платеж
+        if cans == 0 and req.sample_qty == 0:
+            raise HTTPException(status_code=400, detail="Корзина пуста. Добавьте товар.")
+
+        # 2. Считаем итоговую сумму (с учетом скидок)
         total_rub = get_total(cans, req.sample_price)
         amount_kopecks = total_rub * 100
         order_id = f"SH-{int(time.time())}"
 
+        # 3. Формируем базовый payload
         payload = {
             "TerminalKey": TB_TERMINAL_KEY,
             "Amount": amount_kopecks,
             "OrderId": order_id,
-            "Description": f"Заказ SHELTER: {cans} банок",
-            # Возвращаем клиента на твой сайт со статусом
+            "Description": f"Заказ SHELTER",
             "SuccessURL": f"{SITE_URL}/?order_id=${{OrderId}}",
             "FailURL": f"{SITE_URL}/?fail=${{OrderId}}",
         }
 
         payload["Token"] = generate_token(payload, TB_PASSWORD)
 
-                # Считаем сумму для чека с учётом скидки
-        receipt_amount = total_rub * 100  # Итоговая сумма в копейках (уже со скидкой)
+        # 4. Формируем чек (Receipt) ПРАВИЛЬНО
+        receipt_items = []
         
-        payload["Receipt"] = {
-            "Email": req.email,
-            "Taxation": "usn_income",
-            "Items": [{
-                "Name": "SHELTER",
-                "Price": 260000,           # Цена за 1 шт (справочно)
-                "Quantity": cans,          # Количество
-                "Amount": receipt_amount,  # Сумма с учётом скидки (ВАЖНО!)
+        # --- БАНКИ ---
+        if cans > 0:
+            # Считаем сумму для банок с учетом скидки (чтобы Price * Quantity = Amount)
+            # Если 2 банки за 5000, то Price = 2500, Quantity = 2, Amount = 5000
+            # Если 3 банки, то скидка 15% и т.д.
+            can_discount = calculate_discount(cans)
+            can_total = (cans * 2600) - can_discount # Общая сумма за банки в рублях
+            can_price_per_item = can_total // cans   # Цена за 1 шт с учетом скидки
+            can_amount_kopecks = can_total * 100
+
+            receipt_items.append({
+                "Name": "Протеин SHELTER",
+                "Price": can_price_per_item * 100, # Цена в копейках
+                "Quantity": cans,
+                "Amount": can_amount_kopecks,      # Сумма в копейках
                 "Tax": "none",
                 "PaymentMethod": "full_prepayment",
                 "PaymentObject": "commodity"
-            }]
+            })
+
+        # --- ПРОБНИКИ ---
+        if req.sample_qty > 0:
+            # req.sample_price - это общая сумма за пробники в рублях
+            sample_amount_kopecks = req.sample_price * 100
+            sample_price_per_item = (req.sample_price // req.sample_qty) * 100
+
+            receipt_items.append({
+                "Name": "Пробники SHELTER",
+                "Price": sample_price_per_item, 
+                "Quantity": req.sample_qty,
+                "Amount": sample_amount_kopecks,
+                "Tax": "none",
+                "PaymentMethod": "full_prepayment",
+                "PaymentObject": "commodity"
+            })
+
+        # Добавляем чек в payload
+        payload["Receipt"] = {
+            "Email": req.email,
+            "Taxation": "usn_income",
+            "Items": receipt_items
         }
 
+        # 5. Отправляем запрос в Т-Банк
         ssl_context = ssl.create_default_context()
         ssl_context.load_verify_locations(cafile="russian_trusted_root_ca_pem.crt")
         ssl_context.load_verify_locations(cafile="russian_trusted_sub_ca_pem.crt")
@@ -125,6 +164,7 @@ async def create_order(req: OrderRequest):
                     error_msg = data.get("Message", "Unknown error")
                     print(f"T-Bank error: {data}")
                     raise HTTPException(status_code=400, detail=f"T-Bank error: {error_msg}")
+                    
     except Exception as e:
         print(f"CRITICAL ERROR: {e}")
         raise HTTPException(status_code=500, detail=str(e))
