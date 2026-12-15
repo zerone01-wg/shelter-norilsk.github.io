@@ -45,37 +45,14 @@
     .container { width: min(1240px, calc(100% - 48px)); margin: 0 auto; position: relative; z-index: 1; }
 
     /* --- Снегопад --- */
-    .snow {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .snow span {
-      position: absolute;
-      top: -10px;
-      color: #fff;
-      text-shadow: 0 0 5px rgba(255,255,255,0.8);
-      animation: fall 5s linear infinite;
-    }
-    @keyframes fall {
-      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
-    }
+    .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .snow span { position: absolute; top: -10px; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.8); animation: fall 5s linear infinite; }
+    @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
 
     /* ---------- LOADER ---------- */
-    .loader {
-      position: fixed; inset: 0; z-index: 1000;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--black);
-      transition: opacity 0.8s ease 0.4s, visibility 0s ease 1.2s;
-    }
+    .loader { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: var(--black); transition: opacity 0.8s ease 0.4s, visibility 0s ease 1.2s; }
     .loader.hidden { opacity: 0; visibility: hidden; }
-    .loader-logo {
-      display: flex; gap: 4px;
-      font-family: "Unbounded", sans-serif; font-size: 40px; font-weight: 800;
-      letter-spacing: -0.05em; color: var(--white); perspective: 1000px;
-    }
+    .loader-logo { display: flex; gap: 4px; font-family: "Unbounded", sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -0.05em; color: var(--white); perspective: 1000px; }
     .loader-logo span { display: inline-block; animation: rotateLetter 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; opacity: 0; transform-origin: center center; }
     .loader-logo span:nth-child(1) { animation-delay: 0.1s; }
     .loader-logo span:nth-child(2) { animation-delay: 0.2s; }
@@ -84,11 +61,7 @@
     .loader-logo span:nth-child(5) { animation-delay: 0.5s; }
     .loader-logo span:nth-child(6) { animation-delay: 0.6s; }
     .loader-logo span:nth-child(7) { animation-delay: 0.7s; }
-    @keyframes rotateLetter {
-      0% { opacity: 0; transform: rotateY(0deg) scale(0.8); }
-      50% { opacity: 1; }
-      100% { opacity: 1; transform: rotateY(720deg) scale(1); }
-    }
+    @keyframes rotateLetter { 0% { opacity: 0; transform: rotateY(0deg) scale(0.8); } 50% { opacity: 1; } 100% { opacity: 1; transform: rotateY(720deg) scale(1); } }
 
     /* ---------- Common ---------- */
     .eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -110,15 +83,7 @@
     /* ---------- Header ---------- */
     .header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; color: var(--white); transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s; }
     .header.scrolled { background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(255,255,255,0.08); border-bottom: 1px solid var(--blue); }
-    
-    /* Гирлянда в цветах SHELTER */
-    .header::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 3px;
-      background: repeating-linear-gradient(90deg, var(--blue) 0, var(--blue) 10px, var(--white) 10px, var(--white) 20px);
-      animation: blink 2s infinite alternate;
-    }
+    .header::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: repeating-linear-gradient(90deg, var(--blue) 0, var(--blue) 10px, var(--white) 10px, var(--white) 20px); animation: blink 2s infinite alternate; }
     @keyframes blink { 0% { opacity: 0.5; } 100% { opacity: 1; } }
 
     .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 16px; }
@@ -188,6 +153,15 @@
     .fact:last-child { border-right: 0; }
     .fact-number { margin-bottom: 9px; font-family: "Unbounded", sans-serif; font-size: 27px; font-weight: 700; letter-spacing: -0.07em; color: var(--blue); }
     .fact-text { color: var(--gray); font-size: 13px; line-height: 1.5; }
+
+    /* ---------- Delivery & Payment (НОВЫЙ БЛОК) ---------- */
+    .delivery { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
+    .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+    .delivery-card { background: var(--white); padding: 30px 24px; border-radius: 12px; border: 1px solid var(--line); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+    .delivery-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -20px rgba(25, 88, 255, 0.3); }
+    .delivery-num { font-family: "Unbounded", sans-serif; font-size: 28px; font-weight: 800; color: var(--blue); margin-bottom: 12px; }
+    .delivery-card h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin-bottom: 10px; }
+    .delivery-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
 
     /* ---------- About ---------- */
     .about { padding: 150px 0; background: var(--white); }
@@ -302,7 +276,6 @@
     .shell.angry .shell-inner img { filter: drop-shadow(0 0 10px rgba(255,40,40,0.9)) drop-shadow(0 10px 12px rgba(0,0,0,0.35)); }
     .shell.tired .shell-inner { animation: shellTired 2.4s ease-in-out infinite; }
     .shell.tired .shell-inner img { filter: grayscale(0.45) drop-shadow(0 10px 12px rgba(0,0,0,0.35)); }
-
     @keyframes shellIdle { 50% { transform: translateY(-6px) rotate(-3deg); } }
     @keyframes shellJump { 0% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(4px) scale(1.1, 0.9); } 50% { transform: translateY(-60px) rotate(-6deg) scale(0.95, 1.05); } 80% { transform: translateY(0) rotate(0) scale(1.08, 0.92); } 100% { transform: translateY(0) scale(1, 1); } }
     @keyframes shellRun { 50% { transform: translateY(-8px) rotate(4deg); } }
@@ -332,6 +305,7 @@
       .samples-head { grid-template-columns: 1fr; gap: 20px; }
       .samples-cards, .samples-how { grid-template-columns: 1fr 1fr; }
       .product-grid { gap: 50px; }
+      .delivery-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 850px) {
@@ -359,6 +333,7 @@
       .shell-column { margin-top: 80px; }
       .shell { width: 90px; height: 90px; }
       .shell-bubble { width: 200px; }
+      .delivery { padding: 70px 0; }
     }
 
     @media (max-width: 540px) {
@@ -432,6 +407,7 @@
         <a href="#story">История</a>
         <a href="#shell">Шелл</a>
         <a href="#product">Продукт</a>
+        <a href="#delivery">Доставка</a>
         <a href="#samples">Пробники</a>
         <a href="#news">Новости</a>
         <a href="#contacts">Контакты</a>
@@ -514,6 +490,31 @@
           <div class="fact-number">Россия</div>
           <p class="fact-text">Отправляем заказы по всей стране удобным способом.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- НОВЫЙ БЛОК: ДОСТАВКА И ОПЛАТА -->
+    <section class="delivery" id="delivery">
+      <div class="container">
+        <p class="eyebrow reveal from-left">Как всё устроено</p>
+        <h2 class="section-title reveal">Доставка и <mark>оплата</mark>.</h2>
+        <div class="delivery-grid">
+          <article class="delivery-card reveal delay-1">
+            <div class="delivery-num">01</div>
+            <h3>Оплата на сайте</h3>
+            <p>Карта, СБП, SberPay, AlfaPay. Платёж проходит через Т-Банк, чек приходит на почту автоматически.</p>
+          </article>
+          <article class="delivery-card reveal delay-2">
+            <div class="delivery-num">02</div>
+            <h3>Отправка по России</h3>
+            <p>Отправляем в течение 1–3 дней после оплаты. Удобный способ доставки согласуем в Telegram или по телефону.</p>
+          </article>
+          <article class="delivery-card reveal delay-3">
+            <div class="delivery-num">03</div>
+            <h3>Связь и поддержка</h3>
+            <p>Если что-то пошло не так — напиши в Telegram. Отвечаем в течение часа и решаем любой вопрос.</p>
+          </article>
+        </div>
       </div>
     </section>
 
