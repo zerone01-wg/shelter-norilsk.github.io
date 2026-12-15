@@ -154,7 +154,7 @@
     .fact-number { margin-bottom: 9px; font-family: "Unbounded", sans-serif; font-size: 27px; font-weight: 700; letter-spacing: -0.07em; color: var(--blue); }
     .fact-text { color: var(--gray); font-size: 13px; line-height: 1.5; }
 
-    /* ---------- Delivery & Payment (НОВЫЙ БЛОК) ---------- */
+    /* ---------- Delivery & Payment ---------- */
     .delivery { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
     .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
     .delivery-card { background: var(--white); padding: 30px 24px; border-radius: 12px; border: 1px solid var(--line); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
@@ -162,6 +162,44 @@
     .delivery-num { font-family: "Unbounded", sans-serif; font-size: 28px; font-weight: 800; color: var(--blue); margin-bottom: 12px; }
     .delivery-card h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin-bottom: 10px; }
     .delivery-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+
+    /* ---------- Reviews (НОВЫЙ БЛОК) ---------- */
+    .reviews { padding: 100px 0; background: var(--white); border-bottom: 1px solid var(--line); }
+    .reviews-head { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 30px; }
+    .reviews-viewport {
+      position: relative;
+      height: 480px;
+      max-width: 600px;
+      margin: 0 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-radius: 24px;
+      box-shadow: 0 25px 60px -25px rgba(25, 88, 255, 0.35);
+    }
+    .reviews-viewport::-webkit-scrollbar { display: none; }
+    .review-slide {
+      height: 480px;
+      scroll-snap-align: start;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--light);
+      position: relative;
+      overflow: hidden;
+    }
+    .review-slide img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .review-hint {
+      text-align: center;
+      margin-top: 18px;
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 600;
+    }
 
     /* ---------- About ---------- */
     .about { padding: 150px 0; background: var(--white); }
@@ -312,7 +350,7 @@
       .menu-toggle { display: block; }
       .header-order { display: none; }
       .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
-      .nav.open { max-height: 460px; }
+      .nav.open { max-height: 520px; }
       .nav a { display: block; padding: 18px 24px; font-size: 15px; border-top: 1px solid rgba(255,255,255,0.08); opacity: 1; }
       .nav a::after { display: none; }
       .header-inner { min-height: 70px; }
@@ -334,6 +372,7 @@
       .shell { width: 90px; height: 90px; }
       .shell-bubble { width: 200px; }
       .delivery { padding: 70px 0; }
+      .reviews { padding: 70px 0; }
     }
 
     @media (max-width: 540px) {
@@ -373,6 +412,8 @@
       .footer-social { justify-content: center; }
       .shell { width: 76px; height: 76px; }
       .shell-bubble { width: 190px; font-size: 12px; padding: 12px 14px; }
+      .reviews-viewport { height: 420px; }
+      .review-slide { height: 420px; }
     }
 
     @media (max-width: 380px) {
@@ -408,6 +449,7 @@
         <a href="#shell">Шелл</a>
         <a href="#product">Продукт</a>
         <a href="#delivery">Доставка</a>
+        <a href="#reviews">Отзывы</a>
         <a href="#samples">Пробники</a>
         <a href="#news">Новости</a>
         <a href="#contacts">Контакты</a>
@@ -493,7 +535,6 @@
       </div>
     </section>
 
-    <!-- НОВЫЙ БЛОК: ДОСТАВКА И ОПЛАТА -->
     <section class="delivery" id="delivery">
       <div class="container">
         <p class="eyebrow reveal from-left">Как всё устроено</p>
@@ -515,6 +556,24 @@
             <p>Если что-то пошло не так — напиши в Telegram. Отвечаем в течение часа и решаем любой вопрос.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- НОВЫЙ БЛОК: ОТЗЫВЫ -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <p class="eyebrow reveal from-left">Что говорят люди</p>
+        <h2 class="section-title reveal">Отзывы <mark>клиентов</mark>.</h2>
+        
+        <div class="reviews-viewport" id="reviewsViewport">
+          <div class="review-slide"><img src="images/review1.jpg" alt="Отзыв 1"></div>
+          <div class="review-slide"><img src="images/review2.jpg" alt="Отзыв 2"></div>
+          <div class="review-slide"><img src="images/review3.jpg" alt="Отзыв 3"></div>
+          <div class="review-slide"><img src="images/review4.jpg" alt="Отзыв 4"></div>
+          <div class="review-slide"><img src="images/review5.jpg" alt="Отзыв 5"></div>
+        </div>
+        
+        <p class="review-hint">Листай вверх или вниз, чтобы посмотреть все отзывы</p>
       </div>
     </section>
 
