@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оплата прошла — SHELTER</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --blue: #1958ff; --black: #0a0a0a; --gray: #707070; --white: #ffffff; --light: #f4f6fb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Manrope", sans-serif;
+      background: linear-gradient(135deg, #e0eaff 0%, #f4f6fb 100%);
+      color: var(--black);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .snow span { position: absolute; top: -10px; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.8); animation: fall 5s linear infinite; }
+    @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+    .success-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px -20px rgba(25, 88, 255, 0.35);
+      position: relative;
+      z-index: 1;
+      animation: popIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .success-icon {
+      width: 80px; height: 80px;
+      margin: 0 auto 24px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px; color: var(--white);
+      box-shadow: 0 10px 25px -8px rgba(25, 88, 255, 0.6);
+      animation: bounce 1s ease-in-out infinite alternate;
+    }
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+    .success-card h1 {
+      font-family: "Unbounded", sans-serif;
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .success-card p {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .success-card .order-id {
+      display: inline-block;
+      background: var(--light);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      margin: 10px 0 20px;
+      color: var(--blue);
+    }
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .success-actions a {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-tg { background: var(--blue); color: var(--white); }
+    .btn-tg:hover { background: #1045d6; transform: translateY(-2px); }
+    .btn-home { background: var(--light); color: var(--black); }
+    .btn-home:hover { background: #e0eaff; transform: translateY(-2px); }
+    .shell-mini {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--gray);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <h1>Оплата прошла!</h1>
+    <p>Шелл уже собирает твой заказ и скоро займётся отправкой.</p>
+    
+    <div class="order-id" id="orderId">Заказ № —</div>
+
+    <p>Чек и ссылка на отслеживание придут на почту. Если остались вопросы — напиши нам в Telegram.</p>
+
+    <div class="success-actions">
+      <a href="https://t.me/dmitriy_shelter" target="_blank" class="btn-tg">Написать в Telegram</a>
+      <a href="shop.html" class="btn-home">Вернуться в магазин</a>
+    </div>
+
+    <div class="shell-mini">«Очупекайся, братишка. Ты сделал правильный выбор» — Шелл</div>
+  </div>
+
+  <script>
+    // Снег
+    const snowContainer = document.getElementById('snow');
+    for (let i = 0; i < 40; i++) {
+      let snowflake = document.createElement('span');
+      snowflake.innerHTML = '❅';
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      snowflake.style.opacity = Math.random();
+      snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      snowContainer.appendChild(snowflake);
+    }
+
+    // Показываем номер заказа из URL, если есть
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('order_id') || params.get('OrderId');
+    if (orderId) {
+      document.getElementById('orderId').innerText = 'Заказ № ' + orderId;
+    }
+  </script>
+</body>
+</html>
