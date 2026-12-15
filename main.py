@@ -73,6 +73,8 @@ conn.commit()
 
 # --- Хранилище активных заказов (для вебхука) ---
 active_orders = {}
+# --- Защита от дублей вебхуков ---
+processed_orders = set()
 
 class OrderRequest(BaseModel):
     items: list
@@ -224,9 +226,15 @@ async def tbank_webhook(request: Request):
         else:
             print("!!! ВЕБХУК БЕЗ ТОКЕНА !!!")
             return "OK"
-
+            
         status = data.get("Status")
         order_id = data.get("OrderId", "Неизвестно")
+        
+        # --- ЗАЩИТА ОТ ДУБЛЕЙ ---
+        if order_id in processed_orders:
+            print(f"!!! ДУБЛЬ ВЕБХУКА ДЛЯ {order_id} — ПРОПУСКАЕМ !!!")
+            return "OK"
+        
         amount = data.get("Amount", 0) / 100
         
         if status in ["CONFIRMED", "AUTHORIZED"]:
@@ -250,6 +258,9 @@ async def tbank_webhook(request: Request):
             await send_telegram_notification(order_id, amount, "✅ Успешная оплата!", customer_info)
         elif status in ["REJECTED", "CANCELED"]:
             await send_telegram_notification(order_id, amount, f"❌ Ошибка: {status}", customer_info)
+        
+        # Помечаем заказ как обработанный ТОЛЬКО после успешной отправки
+        processed_orders.add(order_id)
             
         return "OK"
     except Exception as e:
