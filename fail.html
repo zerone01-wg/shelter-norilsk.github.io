@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оплата не прошла — SHELTER</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --blue: #1958ff; --red: #e63946; --black: #0a0a0a; --gray: #707070; --white: #ffffff; --light: #f4f6fb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Manrope", sans-serif;
+      background: linear-gradient(135deg, #f4f6fb 0%, #e0eaff 100%);
+      color: var(--black);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .snow span { position: absolute; top: -10px; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.8); animation: fall 5s linear infinite; }
+    @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+    .fail-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px -20px rgba(230, 57, 70, 0.35);
+      position: relative;
+      z-index: 1;
+      animation: popIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .fail-icon {
+      width: 80px; height: 80px;
+      margin: 0 auto 24px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px; color: var(--white);
+      box-shadow: 0 10px 25px -8px rgba(230, 57, 70, 0.6);
+    }
+    .fail-card h1 {
+      font-family: "Unbounded", sans-serif;
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .fail-card p {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .fail-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .fail-actions a {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-back { background: var(--blue); color: var(--white); }
+    .btn-back:hover { background: #1045d6; transform: translateY(-2px); }
+    .btn-tg { background: var(--light); color: var(--black); }
+    .btn-tg:hover { background: #e0eaff; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="fail-card">
+    <div class="fail-icon">✕</div>
+    <h1>Оплата не прошла</h1>
+    <p>Банк отклонил платёж или что-то пошло не так.</p>
+    <p>Попробуй ещё раз или напиши нам в Telegram — поможем и оформим заказ вручную.</p>
+
+    <div class="fail-actions">
+      <a href="shop.html" class="btn-back">Попробовать снова</a>
+      <a href="https://t.me/dmitriy_shelter" target="_blank" class="btn-tg">Написать в Telegram</a>
+    </div>
+  </div>
+
+  <script>
+    const snowContainer = document.getElementById('snow');
+    for (let i = 0; i < 40; i++) {
+      let snowflake = document.createElement('span');
+      snowflake.innerHTML = '❅';
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      snowflake.style.opacity = Math.random();
+      snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      snowContainer.appendChild(snowflake);
+    }
+  </script>
+</body>
+</html>
