@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="SHELTER — сывороточный протеин с глубоким шоколадным вкусом. Создан в Норильске, доставка по всей России." />
   <title>SHELTER — сывороточный протеин</title>
+
   <!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="SHELTER — сывороточный протеин из Норильска" />
-<meta property="og:description" content="Глубокий шоколадный вкус, честный состав, характер Севера. Доставка по России." />
-<meta property="og:image" content="https://xn--e1aarvi7a.shop/images/og-preview.jpg" />
-<meta property="og:url" content="https://xn--e1aarvi7a.shop/" />
-<meta property="og:site_name" content="SHELTER" />
-<meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SHELTER — сывороточный протеин из Норильска" />
+  <meta property="og:description" content="Глубокий шоколадный вкус, честный состав, характер Севера. Доставка по России." />
+  <meta property="og:image" content="https://xn--e1aarvi7a.shop/images/og-preview.jpg" />
+  <meta property="og:url" content="https://xn--e1aarvi7a.shop/" />
+  <meta property="og:site_name" content="SHELTER" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='bold' font-size='22' text-anchor='middle' fill='%231958ff'%3ES%3C/text%3E%3C/svg%3E" />
 
@@ -57,6 +58,37 @@
     .snow span { position: absolute; top: -10px; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.8); animation: fall 5s linear infinite; }
     @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
 
+    /* ---------- ГИРЛЯНДА ---------- */
+    .garland {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 60px;
+      pointer-events: none;
+      z-index: 60;
+    }
+    .garland svg { width: 100%; height: 100%; display: block; }
+    .garland .wire { fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 1.5; }
+    .garland .bulb { animation: bulbGlow 2s ease-in-out infinite alternate; }
+    .garland .bulb:nth-child(1) { animation-delay: 0s; fill: #ff3b3b; }
+    .garland .bulb:nth-child(2) { animation-delay: 0.2s; fill: #ffd93b; }
+    .garland .bulb:nth-child(3) { animation-delay: 0.4s; fill: #3b9bff; }
+    .garland .bulb:nth-child(4) { animation-delay: 0.6s; fill: #3bff7a; }
+    .garland .bulb:nth-child(5) { animation-delay: 0.8s; fill: #c93bff; }
+    .garland .bulb:nth-child(6) { animation-delay: 1.0s; fill: #ff8c3b; }
+    .garland .bulb:nth-child(7) { animation-delay: 1.2s; fill: #ff3b3b; }
+    .garland .bulb:nth-child(8) { animation-delay: 1.4s; fill: #ffd93b; }
+    .garland .bulb:nth-child(9) { animation-delay: 1.6s; fill: #3b9bff; }
+    .garland .bulb:nth-child(10) { animation-delay: 1.8s; fill: #3bff7a; }
+    .garland .bulb:nth-child(11) { animation-delay: 2.0s; fill: #c93bff; }
+    .garland .bulb:nth-child(12) { animation-delay: 2.2s; fill: #ff8c3b; }
+    .garland .bulb:nth-child(13) { animation-delay: 2.4s; fill: #ff3b3b; }
+    .garland .bulb:nth-child(14) { animation-delay: 2.6s; fill: #ffd93b; }
+    .garland .bulb:nth-child(15) { animation-delay: 2.8s; fill: #3b9bff; }
+    @keyframes bulbGlow {
+      0% { opacity: 0.4; filter: drop-shadow(0 0 2px currentColor); }
+      100% { opacity: 1; filter: drop-shadow(0 0 10px currentColor); }
+    }
+
     /* ---------- LOADER ---------- */
     .loader { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: var(--black); transition: opacity 0.8s ease 0.4s, visibility 0s ease 1.2s; }
     .loader.hidden { opacity: 0; visibility: hidden; }
@@ -91,9 +123,6 @@
     /* ---------- Header ---------- */
     .header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; color: var(--white); transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s; }
     .header.scrolled { background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(255,255,255,0.08); border-bottom: 1px solid var(--blue); }
-    .header::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: repeating-linear-gradient(90deg, var(--blue) 0, var(--blue) 10px, var(--white) 10px, var(--white) 20px); animation: blink 2s infinite alternate; }
-    @keyframes blink { 0% { opacity: 0.5; } 100% { opacity: 1; } }
-
     .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 16px; }
     .logo { font-family: "Unbounded", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.08em; }
     .nav { display: flex; gap: 28px; font-size: 13px; font-weight: 700; }
@@ -171,6 +200,25 @@
     .delivery-card h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin-bottom: 10px; }
     .delivery-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
 
+    /* ---------- Recipes ---------- */
+    .recipes { padding: 100px 0; background: var(--white); border-bottom: 1px solid var(--line); }
+    .recipes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .recipe-card { background: var(--light); border-radius: 16px; overflow: hidden; transition: transform 0.3s var(--ease), box-shadow 0.3s; border: 1px solid var(--line); }
+    .recipe-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -20px rgba(25, 88, 255, 0.3); }
+    .recipe-img { height: 220px; background: #dfe8f3; overflow: hidden; }
+    .recipe-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .recipe-body { padding: 24px; }
+    .recipe-body h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin-bottom: 10px; }
+    .recipe-body p { color: var(--gray); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+    .recipe-body .recipe-time { display: inline-block; background: var(--white); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--blue); border: 1px solid var(--line); }
+
+    /* ---------- FAQ ---------- */
+    .faq { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
+    .faq-list { max-width: 800px; margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+    .faq-item h3 { font-family: "Unbounded", sans-serif; font-size: 16px; margin-bottom: 10px; }
+    .faq-item p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+
     /* ---------- Reviews ---------- */
     .reviews { padding: 100px 0; background: var(--white); border-bottom: 1px solid var(--line); }
     .reviews-head { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 30px; }
@@ -196,18 +244,8 @@
       position: relative;
       overflow: hidden;
     }
-    .review-slide img {
-      width: 100%; height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .review-hint {
-      text-align: center;
-      margin-top: 18px;
-      color: var(--gray);
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .review-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .review-hint { text-align: center; margin-top: 18px; color: var(--gray); font-size: 13px; font-weight: 600; }
 
     /* ---------- About ---------- */
     .about { padding: 150px 0; background: var(--white); }
@@ -310,6 +348,23 @@
     .footer-social a:hover { color: var(--white); background: var(--blue); border-color: var(--blue); transform: translateY(-2px); }
     .footer-social svg { width: 18px; height: 18px; fill: currentColor; }
 
+    /* ---------- Плавающая кнопка Telegram ---------- */
+    .tg-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 55;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 25px -8px rgba(25, 88, 255, 0.7);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .tg-float:hover { transform: translateY(-3px) scale(1.05); background: #1045d6; }
+    .tg-float svg { width: 26px; height: 26px; fill: var(--white); }
+
     /* ---------- Shell mascot ---------- */
     .shell { position: fixed; left: 18px; top: 0; z-index: 40; width: 120px; height: 120px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; transition: left 1s var(--ease); -webkit-tap-highlight-color: transparent; outline: none; }
     .shell.dragging { transition: none; cursor: grabbing; }
@@ -351,14 +406,14 @@
       .samples-head { grid-template-columns: 1fr; gap: 20px; }
       .samples-cards, .samples-how { grid-template-columns: 1fr 1fr; }
       .product-grid { gap: 50px; }
-      .delivery-grid { grid-template-columns: 1fr; }
+      .delivery-grid, .recipes-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 850px) {
       .menu-toggle { display: block; }
       .header-order { display: none; }
       .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
-      .nav.open { max-height: 520px; }
+      .nav.open { max-height: 620px; }
       .nav a { display: block; padding: 18px 24px; font-size: 15px; border-top: 1px solid rgba(255,255,255,0.08); opacity: 1; }
       .nav a::after { display: none; }
       .header-inner { min-height: 70px; }
@@ -379,8 +434,8 @@
       .shell-column { margin-top: 80px; }
       .shell { width: 90px; height: 90px; }
       .shell-bubble { width: 200px; }
-      .delivery { padding: 70px 0; }
-      .reviews { padding: 70px 0; }
+      .delivery, .reviews, .recipes, .faq { padding: 70px 0; }
+      .garland { height: 40px; }
     }
 
     @media (max-width: 540px) {
@@ -440,6 +495,28 @@
 
 <body>
 
+  <!-- ГИРЛЯНДА -->
+  <div class="garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path class="wire" d="M0,10 Q150,45 300,10 T600,10 T900,10 T1200,10" />
+      <circle class="bulb" cx="50" cy="22" r="6" />
+      <circle class="bulb" cx="130" cy="32" r="6" />
+      <circle class="bulb" cx="210" cy="36" r="6" />
+      <circle class="bulb" cx="290" cy="32" r="6" />
+      <circle class="bulb" cx="370" cy="22" r="6" />
+      <circle class="bulb" cx="450" cy="32" r="6" />
+      <circle class="bulb" cx="530" cy="36" r="6" />
+      <circle class="bulb" cx="610" cy="32" r="6" />
+      <circle class="bulb" cx="690" cy="22" r="6" />
+      <circle class="bulb" cx="770" cy="32" r="6" />
+      <circle class="bulb" cx="850" cy="36" r="6" />
+      <circle class="bulb" cx="930" cy="32" r="6" />
+      <circle class="bulb" cx="1010" cy="22" r="6" />
+      <circle class="bulb" cx="1090" cy="32" r="6" />
+      <circle class="bulb" cx="1170" cy="36" r="6" />
+    </svg>
+  </div>
+
   <div class="snow" id="snow"></div>
 
   <div class="loader" id="loader">
@@ -457,8 +534,8 @@
         <a href="#shell">Шелл</a>
         <a href="#product">Продукт</a>
         <a href="#delivery">Доставка</a>
-        <a href="#samples">Пробники</a>
-        <a href="#news">Новости</a>
+        <a href="#recipes">Рецепты</a>
+        <a href="#faq">FAQ</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -564,6 +641,84 @@
             <p>Если что-то пошло не так — напиши в Telegram. Отвечаем в течение часа и решаем любой вопрос.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- РЕЦЕПТЫ -->
+    <section class="recipes" id="recipes">
+      <div class="container">
+        <p class="eyebrow reveal from-left">Как использовать</p>
+        <h2 class="section-title reveal">Рецепты с <mark>SHELTER</mark>.</h2>
+        <div class="recipes-grid">
+          <article class="recipe-card reveal delay-1">
+            <div class="recipe-img"><img src="images/recipe1.jpg" alt="Протеиновый шейк с бананом" loading="lazy"></div>
+            <div class="recipe-body">
+              <h3>Шейк с бананом</h3>
+              <p>30 г SHELTER, 250 мл молока, половина банана. Взбить в блендере 30 секунд. Идеально после тренировки.</p>
+              <span class="recipe-time">2 минуты</span>
+            </div>
+          </article>
+          <article class="recipe-card reveal delay-2">
+            <div class="recipe-img"><img src="images/recipe2.jpg" alt="Протеиновые панкейки" loading="lazy"></div>
+            <div class="recipe-body">
+              <h3>Протеиновые панкейки</h3>
+              <p>1 яйцо, 30 г овсянки, 30 г SHELTER, немного воды. Жарить на сухой сковороде по 2 минуты с каждой стороны.</p>
+              <span class="recipe-time">10 минут</span>
+            </div>
+          </article>
+          <article class="recipe-card reveal delay-3">
+            <div class="recipe-img"><img src="images/recipe3.jpg" alt="Ночной протеин с творогом" loading="lazy"></div>
+            <div class="recipe-body">
+              <h3>Ночной протеин</h3>
+              <p>150 г творога, 15 г SHELTER, ложка мёда. Перемешать. Медленный белок на ночь для восстановления.</p>
+              <span class="recipe-time">3 минуты</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <p class="eyebrow reveal from-left">Частые вопросы</p>
+        <h2 class="section-title reveal">Что обычно <mark>спрашивают</mark>.</h2>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <h3>А если не понравится вкус?</h3>
+            <p>Возьми пробник за 100 ₽. Если вкус не зайдёт — напиши в Telegram, решим вопрос.</p>
+          </div>
+          <div class="faq-item reveal delay-1">
+            <h3>Как быстро придёт заказ?</h3>
+            <p>Отправляем в течение 1–3 дней после оплаты. Трек-номер пришлём в Telegram или на почту.</p>
+          </div>
+          <div class="faq-item reveal delay-2">
+            <h3>Это безопасно?</h3>
+            <p>Да, продукт сертифицирован. По запросу пришлём документы (СГР/декларацию).</p>
+          </div>
+          <div class="faq-item reveal delay-3">
+            <h3>Как правильно пить?</h3>
+            <p>1 порция (30 г) на 250 мл воды или молока. Пить после тренировки или между приёмами пищи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ ПЕРЕД КОНТАКТАМИ -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <p class="eyebrow reveal from-left">Что говорят люди</p>
+        <h2 class="section-title reveal">Отзывы <mark>клиентов</mark>.</h2>
+        
+        <div class="reviews-viewport" id="reviewsViewport">
+          <div class="review-slide"><img src="images/review1.jpg" alt="Отзыв 1"></div>
+          <div class="review-slide"><img src="images/review2.jpg" alt="Отзыв 2"></div>
+          <div class="review-slide"><img src="images/review3.jpg" alt="Отзыв 3"></div>
+          <div class="review-slide"><img src="images/review4.jpg" alt="Отзыв 4"></div>
+          <div class="review-slide"><img src="images/review5.jpg" alt="Отзыв 5"></div>
+        </div>
+        
+        <p class="review-hint">Листай вверх или вниз, чтобы посмотреть все отзывы</p>
       </div>
     </section>
 
@@ -749,24 +904,6 @@
       </div>
     </section>
 
-    <!-- ОТЗЫВЫ ПЕРЕД КОНТАКТАМИ -->
-    <section class="reviews" id="reviews">
-      <div class="container">
-        <p class="eyebrow reveal from-left">Что говорят люди</p>
-        <h2 class="section-title reveal">Отзывы <mark>клиентов</mark>.</h2>
-        
-        <div class="reviews-viewport" id="reviewsViewport">
-          <div class="review-slide"><img src="images/review1.jpg" alt="Отзыв 1"></div>
-          <div class="review-slide"><img src="images/review2.jpg" alt="Отзыв 2"></div>
-          <div class="review-slide"><img src="images/review3.jpg" alt="Отзыв 3"></div>
-          <div class="review-slide"><img src="images/review4.jpg" alt="Отзыв 4"></div>
-          <div class="review-slide"><img src="images/review5.jpg" alt="Отзыв 5"></div>
-        </div>
-        
-        <p class="review-hint">Листай вверх или вниз, чтобы посмотреть все отзывы</p>
-      </div>
-    </section>
-
     <section class="order" id="contacts">
       <div class="container">
         <div class="order-box reveal zoom">
@@ -796,26 +933,32 @@
   </main>
 
   <footer class="footer">
-  <div class="container footer-inner">
-    <div style="display:flex; flex-direction:column; gap:6px;">
-      <span>© 2026 SHELTER</span>
-      <span>ИП Бычков Дмитрий Денисович · ИНН 245722008400 · ОГРНИП 326246800029551</span>
+    <div class="container footer-inner">
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <span>© 2026 SHELTER</span>
+        <span>ИП [ТВОИ ФИО] · ИНН [ТВОЙ ИНН] · ОГРНИП [ТВОЙ ОГРНИП]</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://t.me/shelter_protein" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.3c-.26.26-.49.49-1 .49l.35-5.03 9.16-8.27c.4-.35-.09-.55-.62-.2L6.16 13.2l-4.88-1.52c-1.06-.33-1.08-1.06.22-1.57L20.58 2.8c.88-.33 1.65.2 1.36 1.5Z"/></svg>
+          <span>Telegram</span>
+        </a>
+        <a href="https://vk.ru/shelter_protein" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.79 17.5C6.8 17.5 3.38 13.4 3.24 6.57h3c.1 5.01 2.31 7.13 4.06 7.57V6.57h2.83v4.32c1.73-.19 3.55-2.16 4.17-4.32h2.82a8.36 8.36 0 0 1-3.84 5.46 8.65 8.65 0 0 1 4.5 5.47h-3.11a5.4 5.4 0 0 0-4.54-3.92v3.92h-.34Z"/></svg>
+          <span>ВКонтакте</span>
+        </a>
+        <a href="#" id="emailCopyBtn" onclick="copyEmail(event)" style="transition: all 0.3s ease;">
+          <span id="emailBtnText">✉️ Email</span>
+        </a>
+        <a href="privacy.html">Политика конфиденциальности</a>
+      </div>
+      <span>Сывороточный протеин · Создано в Норильске</span>
     </div>
-    <div class="footer-social">
-      <a href="https://t.me/shelter_protein" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.3c-.26.26-.49.49-1 .49l.35-5.03 9.16-8.27c.4-.35-.09-.55-.62-.2L6.16 13.2l-4.88-1.52c-1.06-.33-1.08-1.06.22-1.57L20.58 2.8c.88-.33 1.65.2 1.36 1.5Z"/></svg>
-        <span>Telegram</span>
-      </a>
-      <a href="https://vk.ru/shelter_protein" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.79 17.5C6.8 17.5 3.38 13.4 3.24 6.57h3c.1 5.01 2.31 7.13 4.06 7.57V6.57h2.83v4.32c1.73-.19 3.55-2.16 4.17-4.32h2.82a8.36 8.36 0 0 1-3.84 5.46 8.65 8.65 0 0 1 4.5 5.47h-3.11a5.4 5.4 0 0 0-4.54-3.92v3.92h-.34Z"/></svg>
-        <span>ВКонтакте</span>
-      </a>
-      <a href="mailto:dima.bychkov2027@mail.ru">✉️ Email</a>
-      <a href="privacy.html">Политика конфиденциальности</a>
-    </div>
-    <span>Сывороточный протеин · Создано в Норильске</span>
-  </div>
-</footer>
+  </footer>
+
+  <a href="https://t.me/dmitriy_shelter" target="_blank" rel="noopener" class="tg-float" aria-label="Написать в Telegram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.3c-.26.26-.49.49-1 .49l.35-5.03 9.16-8.27c.4-.35-.09-.55-.62-.2L6.16 13.2l-4.88-1.52c-1.06-.33-1.08-1.06.22-1.57L20.58 2.8c.88-.33 1.65.2 1.36 1.5Z"/></svg>
+  </a>
 
   <div class="shell idle" id="shellMascot" title="Нажми на Шелла">
     <div class="shell-inner">
@@ -826,6 +969,34 @@
   <div class="shell-bubble" id="bubble"></div>
 
   <script>
+    const EMAIL = "shelter.shop@mail.ru"; // замени на свой email
+
+    function copyEmail(e) {
+      e.preventDefault();
+      const btn = document.getElementById("emailCopyBtn");
+      const text = document.getElementById("emailBtnText");
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(EMAIL).catch(() => {});
+      } else {
+        const temp = document.createElement("input");
+        temp.value = EMAIL;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      text.textContent = EMAIL;
+      btn.style.background = "#1958ff";
+      btn.style.color = "#fff";
+      btn.style.transform = "scale(1.05)";
+      setTimeout(() => {
+        text.textContent = "✉️ Email";
+        btn.style.background = "";
+        btn.style.color = "";
+        btn.style.transform = "";
+      }, 2000);
+    }
+
     const snowContainer = document.getElementById('snow');
     for (let i = 0; i < 50; i++) {
       let snowflake = document.createElement('span');
