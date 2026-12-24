@@ -6,7 +6,6 @@
   <meta name="description" content="SHELTER — сывороточный протеин с глубоким шоколадным вкусом. Создан в Норильске, доставка по всей России." />
   <title>SHELTER — сывороточный протеин</title>
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SHELTER — сывороточный протеин из Норильска" />
   <meta property="og:description" content="Глубокий шоколадный вкус, честный состав, характер Севера. Доставка по России." />
@@ -191,18 +190,6 @@
     .delivery-card h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin-bottom: 10px; }
     .delivery-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
 
-    /* ---------- Recipes ---------- */
-    .recipes { padding: 100px 0; background: var(--white); border-bottom: 1px solid var(--line); }
-    .recipes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
-    .recipe-card { background: var(--light); border-radius: 16px; overflow: hidden; transition: transform 0.3s var(--ease), box-shadow 0.3s; border: 1px solid var(--line); }
-    .recipe-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -20px rgba(25, 88, 255, 0.3); }
-    .recipe-img { height: 220px; background: #dfe8f3; overflow: hidden; }
-    .recipe-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .recipe-body { padding: 24px; }
-    .recipe-body h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin-bottom: 10px; }
-    .recipe-body p { color: var(--gray); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
-    .recipe-body .recipe-time { display: inline-block; background: var(--white); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--blue); border: 1px solid var(--line); }
-
     /* ---------- FAQ ---------- */
     .faq { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
     .faq-list { max-width: 800px; margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
@@ -212,28 +199,17 @@
 
     /* ---------- Reviews ---------- */
     .reviews { padding: 100px 0; background: var(--white); border-bottom: 1px solid var(--line); }
-    .reviews-head { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 30px; }
     .reviews-viewport {
-      position: relative;
-      height: 480px;
-      max-width: 600px;
-      margin: 0 auto;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-snap-type: y mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      border-radius: 24px;
-      box-shadow: 0 25px 60px -25px rgba(25, 88, 255, 0.35);
+      position: relative; height: 480px; max-width: 600px; margin: 30px auto 0;
+      overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      border-radius: 24px; box-shadow: 0 25px 60px -25px rgba(25, 88, 255, 0.35);
     }
     .reviews-viewport::-webkit-scrollbar { display: none; }
     .review-slide {
-      height: 480px;
-      scroll-snap-align: start;
+      height: 480px; scroll-snap-align: start;
       display: flex; align-items: center; justify-content: center;
-      background: var(--light);
-      position: relative;
-      overflow: hidden;
+      background: var(--light); position: relative; overflow: hidden;
     }
     .review-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .review-hint { text-align: center; margin-top: 18px; color: var(--gray); font-size: 13px; font-weight: 600; }
@@ -392,14 +368,14 @@
       .samples-head { grid-template-columns: 1fr; gap: 20px; }
       .samples-cards, .samples-how { grid-template-columns: 1fr 1fr; }
       .product-grid { gap: 50px; }
-      .delivery-grid, .recipes-grid { grid-template-columns: 1fr; }
+      .delivery-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 850px) {
       .menu-toggle { display: block; }
       .header-order { display: none; }
       .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
-      .nav.open { max-height: 620px; }
+      .nav.open { max-height: 560px; }
       .nav a { display: block; padding: 18px 24px; font-size: 15px; border-top: 1px solid rgba(255,255,255,0.08); opacity: 1; }
       .nav a::after { display: none; }
       .header-inner { min-height: 70px; }
@@ -420,7 +396,7 @@
       .shell-column { margin-top: 80px; }
       .shell { width: 90px; height: 90px; }
       .shell-bubble { width: 200px; }
-      .delivery, .reviews, .recipes, .faq { padding: 70px 0; }
+      .delivery, .reviews, .faq { padding: 70px 0; }
       .garland { height: 40px; }
     }
 
@@ -481,7 +457,6 @@
 
 <body>
 
-  <!-- ГИРЛЯНДА -->
   <div class="garland" aria-hidden="true">
     <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
       <path class="wire" d="M0,10 Q150,45 300,10 T600,10 T900,10 T1200,10" />
@@ -520,7 +495,6 @@
         <a href="#shell">Шелл</a>
         <a href="#product">Продукт</a>
         <a href="#delivery">Доставка</a>
-        <a href="#recipes">Рецепты</a>
         <a href="#faq">FAQ</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
@@ -812,40 +786,6 @@
       </div>
     </section>
 
-    <!-- РЕЦЕПТЫ -->
-    <section class="recipes" id="recipes">
-      <div class="container">
-        <p class="eyebrow reveal from-left">Как использовать</p>
-        <h2 class="section-title reveal">Рецепты с <mark>SHELTER</mark>.</h2>
-        <div class="recipes-grid">
-          <article class="recipe-card reveal delay-1">
-            <div class="recipe-img"><img src="images/recipe1.jpg" alt="Протеиновый шейк с бананом" loading="lazy"></div>
-            <div class="recipe-body">
-              <h3>Шейк с бананом</h3>
-              <p>30 г SHELTER, 250 мл молока, половина банана. Взбить в блендере 30 секунд. Идеально после тренировки.</p>
-              <span class="recipe-time">2 минуты</span>
-            </div>
-          </article>
-          <article class="recipe-card reveal delay-2">
-            <div class="recipe-img"><img src="images/recipe2.jpg" alt="Протеиновые панкейки" loading="lazy"></div>
-            <div class="recipe-body">
-              <h3>Протеиновые панкейки</h3>
-              <p>1 яйцо, 30 г овсянки, 30 г SHELTER, немного воды. Жарить на сухой сковороде по 2 минуты с каждой стороны.</p>
-              <span class="recipe-time">10 минут</span>
-            </div>
-          </article>
-          <article class="recipe-card reveal delay-3">
-            <div class="recipe-img"><img src="images/recipe3.jpg" alt="Ночной протеин с творогом" loading="lazy"></div>
-            <div class="recipe-body">
-              <h3>Ночной протеин</h3>
-              <p>150 г творога, 15 г SHELTER, ложка мёда. Перемешать. Медленный белок на ночь для восстановления.</p>
-              <span class="recipe-time">3 минуты</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section class="faq" id="faq">
       <div class="container">
@@ -890,7 +830,6 @@
       </div>
     </section>
 
-    <!-- КОНТАКТЫ -->
     <section class="order" id="contacts">
       <div class="container">
         <div class="order-box reveal zoom">
@@ -923,7 +862,7 @@
     <div class="container footer-inner">
       <div style="display:flex; flex-direction:column; gap:6px;">
         <span>© 2026 SHELTER</span>
-        <span>ИП Бычков Дмитрий Денисович · ИНН 245722008400 · ОГРНИП 326246800029551 </span>
+        <span>ИП [ТВОИ ФИО] · ИНН [ТВОЙ ИНН] · ОГРНИП [ТВОЙ ОГРНИП]</span>
       </div>
       <div class="footer-social">
         <a href="https://t.me/shelter_protein" target="_blank" rel="noopener noreferrer">
@@ -956,8 +895,7 @@
   <div class="shell-bubble" id="bubble"></div>
 
   <script>
-    const EMAIL = "shelter.shop@mail.ru"; // замени на свой email
-
+    const EMAIL = "shelter.shop@mail.ru";
     function copyEmail(e) {
       e.preventDefault();
       const btn = document.getElementById("emailCopyBtn");
