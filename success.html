@@ -4,28 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Оплата прошла — SHELTER</title>
-  <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115556753', 'ym');
 
-    ym(115556753, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115556753" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-  <!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="SHELTER — сывороточный протеин из Норильска" />
-<meta property="og:description" content="Глубокий шоколадный вкус, честный состав, характер Севера. Доставка по России." />
-<meta property="og:image" content="https://xn--e1aarvi7a.shop/images/og-preview.jpg" />
-<meta property="og:url" content="https://xn--e1aarvi7a.shop/" />
-<meta property="og:site_name" content="SHELTER" />
-<meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='bold' font-size='22' text-anchor='middle' fill='%231958ff'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="favicon.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root { --blue: #1958ff; --black: #0a0a0a; --gray: #707070; --white: #ffffff; --light: #f4f6fb; }
@@ -130,7 +110,7 @@
     
     <div class="order-id" id="orderId">Заказ № —</div>
 
-    <p>Чек придёт на почту. Трек-номер для отслеживания пришлём в Telegram или на почту, как только отправим посылку. Если остались вопросы — напиши нам.</p>
+    <p>Чек придёт на почту. Трек-номер пришлём в Telegram или на почту, как только отправим посылку. Если остались вопросы — напиши нам.</p>
 
     <div class="success-actions">
       <a href="https://t.me/dmitriy_shelter" target="_blank" class="btn-tg">Написать в Telegram</a>
@@ -141,7 +121,10 @@
   </div>
 
   <script>
-    // Снег
+    if (typeof ym === 'function') {
+      ym(115556753, 'reachGoal', 'payment_success');
+    }
+
     const snowContainer = document.getElementById('snow');
     for (let i = 0; i < 40; i++) {
       let snowflake = document.createElement('span');
@@ -153,7 +136,6 @@
       snowContainer.appendChild(snowflake);
     }
 
-    // Показываем номер заказа из URL, если есть
     const params = new URLSearchParams(window.location.search);
     const orderId = params.get('order_id') || params.get('OrderId');
     if (orderId) {
