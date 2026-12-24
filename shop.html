@@ -79,7 +79,7 @@
 
     /* ---------- PRODUCTS GRID ---------- */
     .products-wrap { padding: 40px 0; }
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; }
 
     .product-card {
       position: relative;
@@ -91,7 +91,7 @@
       box-shadow: 0 15px 35px rgba(12, 35, 95, 0.05);
       transition: transform 0.3s var(--ease), box-shadow 0.3s, background 0.3s;
       display: flex; flex-direction: column;
-      overflow: hidden;
+      overflow: visible; /* важно, чтобы выпадашка пробников не обрезалась */
     }
     .product-card:hover { box-shadow: 0 25px 50px rgba(12, 35, 95, 0.12); background: rgba(255, 255, 255, 0.9); }
 
@@ -114,6 +114,47 @@
     .qty-btn { width: 32px; height: 32px; border: none; background: var(--white); font-size: 18px; cursor: pointer; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: background 0.2s, transform 0.1s; display: flex; align-items: center; justify-content: center; }
     .qty-btn:active { transform: scale(0.9); }
     .qty-input { width: 30px; text-align: center; font-size: 15px; font-weight: 700; border: none; background: transparent; }
+
+    /* ---------- КАСТОМНЫЙ ВЫБОР ПРОБНИКОВ (ВЕРНУЛИ) ---------- */
+    .custom-select-wrap { position: relative; width: 100%; z-index: 20; }
+    .custom-select-trigger {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s;
+    }
+    .custom-select-trigger:hover { border-color: var(--blue); }
+    .custom-select-trigger::after { content: "▼"; font-size: 10px; color: var(--gray); transition: transform 0.3s; }
+    .custom-select-wrap.open .custom-select-trigger::after { transform: rotate(180deg); }
+
+    .custom-options {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0; right: 0;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: 0.3s;
+      overflow-y: auto;
+      max-height: 240px;
+      -webkit-overflow-scrolling: touch;
+      z-index: 30;
+    }
+    .custom-select-wrap.open .custom-options { opacity: 1; visibility: visible; transform: translateY(0); }
+    .custom-option { padding: 12px 15px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; border-bottom: 1px solid #f0f0f0; }
+    .custom-option:last-child { border-bottom: none; }
+    .custom-option:hover { background: #f4f6fb; color: var(--blue); }
+    .custom-option.selected { background: #e6f0ff; color: var(--blue); font-weight: 800; }
 
     .add-to-cart { width: 100%; padding: 14px; background: var(--blue); color: var(--white); border: none; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px; transition: background 0.2s, transform 0.2s; }
     .add-to-cart:hover { background: #1045d6; transform: translateY(-2px); }
@@ -173,6 +214,8 @@
 
     @media (max-width: 560px) {
       .products-grid { grid-template-columns: 1fr; }
+      .custom-select-wrap { z-index: 50; }
+      .custom-options { top: auto; bottom: calc(100% + 5px); max-height: 50vh; overflow-y: auto; }
     }
   </style>
 </head>
