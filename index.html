@@ -6,20 +6,6 @@
   <meta name="description" content="SHELTER — сывороточный протеин с глубоким шоколадным вкусом. Создан в Норильске, доставка по всей России." />
   <title>SHELTER — сывороточный протеин</title>
 
-  <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115556753', 'ym');
-
-    ym(115556753, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115556753" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SHELTER — сывороточный протеин из Норильска" />
   <meta property="og:description" content="Глубокий шоколадный вкус, честный состав, характер Севера. Доставка по России." />
@@ -66,12 +52,10 @@
 
     .container { width: min(1240px, calc(100% - 48px)); margin: 0 auto; position: relative; z-index: 1; }
 
-    /* --- Снегопад --- */
     .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .snow span { position: absolute; top: -10px; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.8); animation: fall 5s linear infinite; }
     @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
 
-    /* ---------- ГИРЛЯНДА ---------- */
     .garland { position: fixed; top: 0; left: 0; width: 100%; height: 60px; pointer-events: none; z-index: 60; }
     .garland svg { width: 100%; height: 100%; display: block; }
     .garland .wire { fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 1.5; }
@@ -93,7 +77,6 @@
     .garland .bulb:nth-child(15) { animation-delay: 2.8s; fill: #3b9bff; }
     @keyframes bulbGlow { 0% { opacity: 0.4; filter: drop-shadow(0 0 2px currentColor); } 100% { opacity: 1; filter: drop-shadow(0 0 10px currentColor); } }
 
-    /* ---------- LOADER ---------- */
     .loader { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: var(--black); transition: opacity 0.8s ease 0.4s, visibility 0s ease 1.2s; }
     .loader.hidden { opacity: 0; visibility: hidden; }
     .loader-logo { display: flex; gap: 4px; font-family: "Unbounded", sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -0.05em; color: var(--white); perspective: 1000px; }
@@ -107,7 +90,6 @@
     .loader-logo span:nth-child(7) { animation-delay: 0.7s; }
     @keyframes rotateLetter { 0% { opacity: 0; transform: rotateY(0deg) scale(0.8); } 50% { opacity: 1; } 100% { opacity: 1; transform: rotateY(720deg) scale(1); } }
 
-    /* ---------- Common ---------- */
     .eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
     .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); content: ""; box-shadow: 0 0 0 0 rgba(25, 88, 255, 0.6); animation: ping 2s infinite; flex-shrink: 0; }
     @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(25, 88, 255, 0.6); } 70% { box-shadow: 0 0 0 10px rgba(25, 88, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(25, 88, 255, 0); } }
@@ -124,7 +106,6 @@
     .btn-blue { color: var(--white); background: var(--blue); }
     .btn-light { border-color: var(--line); color: var(--black); background: var(--white); }
 
-    /* ---------- Header ---------- */
     .header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; color: var(--white); transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s; }
     .header.scrolled { background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(255,255,255,0.08); border-bottom: 1px solid var(--blue); }
     .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 16px; }
@@ -147,7 +128,6 @@
     .menu-toggle.open span:nth-child(2) { opacity: 0; }
     .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* ---------- Hero ---------- */
     .hero { position: relative; min-height: 100vh; padding: 150px 0 200px; color: var(--white); background: var(--black); overflow: hidden; display: flex; align-items: center; }
     .hero::after { position: absolute; bottom: 60px; left: 34%; width: 500px; height: 500px; border-radius: 50%; border: 1px solid rgba(157, 185, 255, 0.25); content: ""; animation: rotateRing 30s linear infinite; z-index: 0; }
     @keyframes rotateRing { to { transform: rotate(360deg); } }
@@ -186,7 +166,6 @@
     .pack-bottom { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; }
     @keyframes float { 50% { transform: rotate(4deg) translateY(-15px); } }
 
-    /* ---------- Facts ---------- */
     .facts { border-bottom: 1px solid var(--line); background: var(--white); }
     .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
     .fact { min-height: 160px; padding: 34px 28px; border-right: 1px solid var(--line); transition: background 0.3s, transform 0.4s var(--ease); }
@@ -195,7 +174,6 @@
     .fact-number { margin-bottom: 9px; font-family: "Unbounded", sans-serif; font-size: 27px; font-weight: 700; letter-spacing: -0.07em; color: var(--blue); }
     .fact-text { color: var(--gray); font-size: 13px; line-height: 1.5; }
 
-    /* ---------- Delivery & Payment ---------- */
     .delivery { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
     .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
     .delivery-card { background: var(--white); padding: 30px 24px; border-radius: 12px; border: 1px solid var(--line); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
@@ -204,14 +182,12 @@
     .delivery-card h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin-bottom: 10px; }
     .delivery-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
 
-    /* ---------- FAQ ---------- */
     .faq { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
     .faq-list { max-width: 800px; margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
     .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
     .faq-item h3 { font-family: "Unbounded", sans-serif; font-size: 16px; margin-bottom: 10px; }
     .faq-item p { color: var(--gray); font-size: 14px; line-height: 1.6; }
 
-    /* ---------- Reviews ---------- */
     .reviews { padding: 100px 0; background: var(--white); border-bottom: 1px solid var(--line); }
     .reviews-viewport {
       position: relative; height: 480px; max-width: 600px; margin: 30px auto 0;
@@ -228,7 +204,78 @@
     .review-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .review-hint { text-align: center; margin-top: 18px; color: var(--gray); font-size: 13px; font-weight: 600; }
 
-    /* ---------- About ---------- */
+    /* ---------- ДОКУМЕНТАЦИЯ ---------- */
+    .docs { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
+    .docs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-top: 30px;
+    }
+    .docs-info h3 {
+      font-family: "Unbounded", sans-serif;
+      font-size: 22px;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .docs-info p {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+    .docs-badge {
+      display: inline-block;
+      background: #e6f0ff;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .docs-img-wrap {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 45px -25px rgba(25, 88, 255, 0.35);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .docs-img-wrap:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 55px -25px rgba(25, 88, 255, 0.5);
+    }
+    .docs-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .docs-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+    .docs-link:hover { transform: translateX(4px); }
+
+    @media (max-width: 850px) {
+      .docs-grid { grid-template-columns: 1fr; gap: 24px; }
+      .docs-info { order: 1; }
+      .docs-img-wrap { order: 2; }
+    }
+    @media (max-width: 540px) {
+      .docs { padding: 60px 0; }
+      .docs-info h3 { font-size: 20px; }
+      .docs-img-wrap { padding: 10px; }
+    }
+
     .about { padding: 150px 0; background: var(--white); }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: end; }
     .about-grid > * { min-width: 0; }
@@ -242,7 +289,6 @@
     .about-photo img:hover { transform: scale(1.03) rotate(-1deg); }
     @keyframes pulse { 50% { transform: scale(1.12) translate(-30px, 20px); } }
 
-    /* ---------- Shell (mascot) column ---------- */
     .shell-column { margin-top: 110px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: center; padding: 50px; background: var(--light); position: relative; overflow: hidden; }
     .shell-column > * { min-width: 0; }
     .shell-column::after { content: "ШЕЛЛ"; position: absolute; right: -10px; bottom: -40px; font-family: "Unbounded", sans-serif; font-size: 150px; font-weight: 800; color: rgba(25, 88, 255, 0.06); letter-spacing: -0.06em; pointer-events: none; }
@@ -255,7 +301,6 @@
     .shell-traits span:hover { background: var(--blue); color: var(--white); transform: translateY(-2px); }
     @keyframes bob { 50% { transform: translateY(-12px); } }
 
-    /* ---------- Product ---------- */
     .product { padding: 135px 0; color: var(--white); background: var(--black); position: relative; }
     .product .section-text { color: #b5b5b5; }
     .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
@@ -284,7 +329,6 @@
     .composition-list li span:last-child { color: var(--gray); text-align: right; }
     .composition-note { margin-top: 22px; color: #6b6b6b; font-size: 12px; line-height: 1.6; }
 
-    /* ---------- Samples ---------- */
     .samples { padding: 140px 0; background: var(--white); }
     .samples-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 50px; }
     .samples-head > * { min-width: 0; }
@@ -304,11 +348,9 @@
     .step-num { flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center; background: var(--blue); color: var(--white); font-weight: 800; font-size: 14px; }
     .step p { color: #505050; font-size: 14px; line-height: 1.6; }
 
-    /* ---------- News ---------- */
     .news { padding: 140px 0; background: var(--light); }
     .news-soon { max-width: 800px; font-family: "Unbounded", sans-serif; font-size: clamp(20px, 3vw, 36px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.25; color: var(--black); }
 
-    /* ---------- Order / Contacts ---------- */
     .order { padding: 130px 0; background: var(--white); }
     .order-box { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; padding: 58px; color: var(--white); background: var(--blue); position: relative; overflow: hidden; }
     .order-box > * { min-width: 0; }
@@ -321,7 +363,6 @@
     .order-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 19px 20px; color: var(--black); background: var(--white); font-size: 14px; font-weight: 800; transition: transform 0.3s var(--ease), background 0.3s; }
     .order-links a:hover { transform: translateX(8px); background: #dbe4ff; }
 
-    /* ---------- Footer ---------- */
     .footer { padding: 28px 0; border-top: 1px solid var(--line); background: var(--white); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; color: var(--gray); font-size: 12px; }
     .footer-social { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -329,7 +370,6 @@
     .footer-social a:hover { color: var(--white); background: var(--blue); border-color: var(--blue); transform: translateY(-2px); }
     .footer-social svg { width: 18px; height: 18px; fill: currentColor; }
 
-    /* ---------- Плавающая кнопка Telegram ---------- */
     .tg-float {
       position: fixed; right: 18px; bottom: 18px; z-index: 55;
       width: 56px; height: 56px; border-radius: 50%;
@@ -341,7 +381,6 @@
     .tg-float:hover { transform: translateY(-3px) scale(1.05); background: #1045d6; }
     .tg-float svg { width: 26px; height: 26px; fill: var(--white); }
 
-    /* ---------- Shell mascot ---------- */
     .shell { position: fixed; left: 18px; top: 0; z-index: 40; width: 120px; height: 120px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; transition: left 1s var(--ease); -webkit-tap-highlight-color: transparent; outline: none; }
     .shell.dragging { transition: none; cursor: grabbing; }
     .shell-inner { width: 100%; height: 100%; transform-origin: 50% 100%; pointer-events: none; }
@@ -366,7 +405,6 @@
     .shell-bubble.angry-bubble b { color: #e02424; }
     .shell-bubble.tired-bubble b { color: #6b7280; }
 
-    /* ---------- Reveal animations ---------- */
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s var(--ease); }
     .reveal.from-left { transform: translateX(-60px); }
     .reveal.from-right { transform: translateX(60px); }
@@ -376,7 +414,6 @@
     .reveal.delay-2 { transition-delay: 0.3s; }
     .reveal.delay-3 { transition-delay: 0.45s; }
 
-    /* ---------- Responsive ---------- */
     @media (max-width: 1000px) {
       .shell-column { grid-template-columns: 1fr; padding: 36px; }
       .samples-head { grid-template-columns: 1fr; gap: 20px; }
@@ -389,7 +426,7 @@
       .menu-toggle { display: block; }
       .header-order { display: none; }
       .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
-      .nav.open { max-height: 560px; }
+      .nav.open { max-height: 600px; }
       .nav a { display: block; padding: 18px 24px; font-size: 15px; border-top: 1px solid rgba(255,255,255,0.08); opacity: 1; }
       .nav a::after { display: none; }
       .header-inner { min-height: 70px; }
@@ -410,8 +447,25 @@
       .shell-column { margin-top: 80px; }
       .shell { width: 90px; height: 90px; }
       .shell-bubble { width: 200px; }
-      .delivery, .reviews, .faq { padding: 70px 0; }
+      .delivery, .reviews, .faq, .docs { padding: 70px 0; }
       .garland { height: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .snow { display: none; }
+      .garland { display: none; }
+      .blob { display: none; }
+      .header.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10,10,10,0.97); }
+      .shell-inner img { filter: none; }
+      .shell.angry .shell-inner img { filter: none; }
+      .shell.tired .shell-inner img { filter: none; }
+      .composition-media img { transition: none; }
+      .composition-card.visible .composition-media img { animation: none; }
+      .pack { animation: none; }
+      .north-card::before { animation: none; }
+      .hero::after { animation: none; }
+      .choco-river .flow-back, .choco-river .flow-front { animation: none; }
+      .btn::after { display: none; }
     }
 
     @media (max-width: 540px) {
@@ -511,6 +565,7 @@
         <a href="#delivery">Доставка</a>
         <a href="#faq">FAQ</a>
         <a href="#reviews">Отзывы</a>
+        <a href="#docs">Документы</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="header-right">
@@ -631,7 +686,7 @@
         <div class="reveal from-right">
           <p class="eyebrow">Не просто банка</p>
           <div class="about-photo">
-            <img src="images/dima-and-snake.jpg" alt="Дима и мультяшный змей с протеином SHELTER" />
+            <img src="images/dima-and-snake.jpg" alt="Дима и мультяшный змей с протеином SHELTER" loading="lazy" />
           </div>
           <h2 class="section-title">SHELTER — это <mark>опора</mark> в твоём ритме.</h2>
           <p class="section-text">
@@ -646,7 +701,7 @@
       <div class="container" id="shell">
         <div class="shell-column reveal zoom">
           <div class="shell-column-art">
-            <img src="images/shellchill.webp" alt="Шелл" />
+            <img src="images/shellchill.webp" alt="Шелл" loading="lazy" />
           </div>
           <div>
             <p class="eyebrow">Знакомьтесь</p>
@@ -800,7 +855,6 @@
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="faq" id="faq">
       <div class="container">
         <p class="eyebrow reveal from-left">Частые вопросы</p>
@@ -826,21 +880,53 @@
       </div>
     </section>
 
-    <!-- ОТЗЫВЫ -->
     <section class="reviews" id="reviews">
       <div class="container">
         <p class="eyebrow reveal from-left">Что говорят люди</p>
         <h2 class="section-title reveal">Отзывы <mark>клиентов</mark>.</h2>
         
         <div class="reviews-viewport" id="reviewsViewport">
-          <div class="review-slide"><img src="images/review1.jpg" alt="Отзыв 1"></div>
-          <div class="review-slide"><img src="images/review2.jpg" alt="Отзыв 2"></div>
-          <div class="review-slide"><img src="images/review3.jpg" alt="Отзыв 3"></div>
-          <div class="review-slide"><img src="images/review4.jpg" alt="Отзыв 4"></div>
-          <div class="review-slide"><img src="images/review5.jpg" alt="Отзыв 5"></div>
+          <div class="review-slide"><img src="images/review1.jpg" alt="Отзыв 1" loading="lazy"></div>
+          <div class="review-slide"><img src="images/review2.jpg" alt="Отзыв 2" loading="lazy"></div>
+          <div class="review-slide"><img src="images/review3.jpg" alt="Отзыв 3" loading="lazy"></div>
+          <div class="review-slide"><img src="images/review4.jpg" alt="Отзыв 4" loading="lazy"></div>
+          <div class="review-slide"><img src="images/review5.jpg" alt="Отзыв 5" loading="lazy"></div>
         </div>
         
         <p class="review-hint">Листай вверх или вниз, чтобы посмотреть все отзывы</p>
+      </div>
+    </section>
+
+    <!-- ДОКУМЕНТАЦИЯ -->
+    <section class="docs" id="docs">
+      <div class="container">
+        <p class="eyebrow reveal from-left">Документация</p>
+        <h2 class="section-title reveal">Сертификация и <mark>документы</mark>.</h2>
+        
+        <div class="docs-grid">
+          <div class="docs-info reveal from-left">
+            <span class="docs-badge">СГР / Декларация</span>
+            <h3>Продукт официально зарегистрирован</h3>
+            <p>
+              SHELTER — это не «порошок из гаража». У нас есть документы, подтверждающие
+              безопасность и состав продукта. По запросу мы можем предоставить скан
+              свидетельства о государственной регистрации (СГР) или декларации соответствия.
+            </p>
+            <p>
+              Если тебе нужны документы для маркетплейса, для сети или просто для
+              уверенности — напиши в Telegram, и мы пришлём.
+            </p>
+            <a href="https://t.me/dmitriy_shelter" target="_blank" rel="noopener" class="docs-link">
+              Запросить документ в Telegram →
+            </a>
+          </div>
+
+          <div class="docs-img-wrap reveal from-right">
+            <a href="images/sgr.jpg" target="_blank" rel="noopener">
+              <img src="images/sgr.jpg" alt="Свидетельство о государственной регистрации SHELTER" loading="lazy" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -876,7 +962,7 @@
     <div class="container footer-inner">
       <div style="display:flex; flex-direction:column; gap:6px;">
         <span>© 2026 SHELTER</span>
-        <span>ИП Бычков Дмитрий Денисович · ИНН 245722008400 · ОГРНИП 326246800029551</span>
+        <span>ИП [ТВОИ ФИО] · ИНН [ТВОЙ ИНН] · ОГРНИП [ТВОЙ ОГРНИП]</span>
       </div>
       <div class="footer-social">
         <a href="https://t.me/shelter_protein" target="_blank" rel="noopener noreferrer">
@@ -936,15 +1022,19 @@
       }, 2000);
     }
 
-    const snowContainer = document.getElementById('snow');
-    for (let i = 0; i < 50; i++) {
-      let snowflake = document.createElement('span');
-      snowflake.innerHTML = '❅';
-      snowflake.style.left = Math.random() * 100 + 'vw';
-      snowflake.style.animationDuration = (Math.random() * 3 + 3) + 's';
-      snowflake.style.opacity = Math.random();
-      snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
-      snowContainer.appendChild(snowflake);
+    const isMobile = window.innerWidth <= 768;
+
+    if (!isMobile) {
+      const snowContainer = document.getElementById('snow');
+      for (let i = 0; i < 25; i++) {
+        let snowflake = document.createElement('span');
+        snowflake.innerHTML = '❅';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        snowflake.style.opacity = Math.random();
+        snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snowContainer.appendChild(snowflake);
+      }
     }
 
     const loader = document.getElementById("loader");
@@ -1077,6 +1167,7 @@
       setPos(pos.x, pos.y);
     });
 
+    let bubbleVisible = false;
     function placeBubble() {
       const r = shellInner.getBoundingClientRect();
       const bw = bubble.offsetWidth;
@@ -1091,7 +1182,7 @@
       bubble.style.setProperty("--ax", (cx - left) + "px");
     }
     (function trackBubble() {
-      if (bubble.classList.contains("show")) placeBubble();
+      if (bubbleVisible) placeBubble();
       requestAnimationFrame(trackBubble);
     })();
 
@@ -1105,12 +1196,17 @@
       placeBubble();
       void bubble.offsetWidth;
       bubble.classList.add("show");
+      bubbleVisible = true;
       clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => bubble.classList.remove("show"), duration);
+      bubbleTimer = setTimeout(() => {
+        bubble.classList.remove("show");
+        bubbleVisible = false;
+      }, duration);
     }
     function hideBubble() {
       clearTimeout(bubbleTimer);
       bubble.classList.remove("show");
+      bubbleVisible = false;
     }
 
     function jump() {
@@ -1246,6 +1342,18 @@
         scrollTimer = setTimeout(() => shell.classList.remove("run"), 500);
       }
     }, { passive: true });
+
+    if (!isMobile) {
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5);
+        const y = (e.clientY / window.innerHeight - 0.5);
+        document.querySelectorAll('.blob').forEach((b, i) => {
+          const depth = (i + 1) * 8;
+          b.style.marginLeft = (x * depth) + "px";
+          b.style.marginTop = (y * depth) + "px";
+        });
+      });
+    }
   </script>
 </body>
 </html>
