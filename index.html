@@ -6,20 +6,6 @@
   <meta name="description" content="SHELTER — сывороточный протеин с глубоким шоколадным вкусом. Создан в Норильске, доставка по всей России." />
   <title>SHELTER — сывороточный протеин</title>
 
-  <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115556753', 'ym');
-
-    ym(115556753, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115556753" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SHELTER — сывороточный протеин из Норильска" />
   <meta property="og:description" content="Глубокий шоколадный вкус, честный состав, характер Севера. Доставка по России." />
@@ -218,77 +204,16 @@
     .review-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .review-hint { text-align: center; margin-top: 18px; color: var(--gray); font-size: 13px; font-weight: 600; }
 
-    /* ---------- ДОКУМЕНТАЦИЯ ---------- */
     .docs { padding: 100px 0; background: var(--light); border-bottom: 1px solid var(--line); }
-    .docs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-      margin-top: 30px;
-    }
-    .docs-info h3 {
-      font-family: "Unbounded", sans-serif;
-      font-size: 22px;
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-    .docs-info p {
-      color: var(--gray);
-      font-size: 15px;
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-    .docs-badge {
-      display: inline-block;
-      background: #e6f0ff;
-      color: var(--blue);
-      font-weight: 800;
-      font-size: 12px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-    .docs-img-wrap {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 14px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 45px -25px rgba(25, 88, 255, 0.35);
-      transition: transform 0.3s var(--ease), box-shadow 0.3s;
-    }
-    .docs-img-wrap:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 28px 55px -25px rgba(25, 88, 255, 0.5);
-    }
-    .docs-img-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-    }
-    .docs-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      color: var(--blue);
-      font-weight: 800;
-      font-size: 14px;
-      transition: transform 0.2s;
-    }
+    .docs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 30px; }
+    .docs-info h3 { font-family: "Unbounded", sans-serif; font-size: 22px; margin-bottom: 14px; line-height: 1.2; }
+    .docs-info p { color: var(--gray); font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
+    .docs-badge { display: inline-block; background: #e6f0ff; color: var(--blue); font-weight: 800; font-size: 12px; padding: 8px 14px; border-radius: 8px; margin-bottom: 16px; }
+    .docs-img-wrap { background: var(--white); border-radius: 16px; padding: 14px; border: 1px solid var(--line); box-shadow: 0 20px 45px -25px rgba(25, 88, 255, 0.35); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+    .docs-img-wrap:hover { transform: translateY(-6px); box-shadow: 0 28px 55px -25px rgba(25, 88, 255, 0.5); }
+    .docs-img-wrap img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .docs-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--blue); font-weight: 800; font-size: 14px; transition: transform 0.2s; }
     .docs-link:hover { transform: translateX(4px); }
-
-    @media (max-width: 850px) {
-      .docs-grid { grid-template-columns: 1fr; gap: 24px; }
-      .docs-info { order: 1; }
-      .docs-img-wrap { order: 2; }
-    }
-    @media (max-width: 540px) {
-      .docs { padding: 60px 0; }
-      .docs-info h3 { font-size: 20px; }
-      .docs-img-wrap { padding: 10px; }
-    }
 
     .about { padding: 150px 0; background: var(--white); }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: end; }
@@ -364,6 +289,38 @@
 
     .news { padding: 140px 0; background: var(--light); }
     .news-soon { max-width: 800px; font-family: "Unbounded", sans-serif; font-size: clamp(20px, 3vw, 36px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.25; color: var(--black); }
+    .news-text {
+      max-width: 800px;
+      margin-top: 20px;
+      color: #505050;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .news-photo {
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 15px 35px -20px rgba(25, 88, 255, 0.35);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .news-photo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 45px -20px rgba(25, 88, 255, 0.55);
+    }
+    .news-photo img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
 
     .order { padding: 130px 0; background: var(--white); }
     .order-box { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; padding: 58px; color: var(--white); background: var(--blue); position: relative; overflow: hidden; }
@@ -463,6 +420,11 @@
       .shell-bubble { width: 200px; }
       .delivery, .reviews, .faq, .docs { padding: 70px 0; }
       .garland { height: 40px; }
+      .docs-grid { grid-template-columns: 1fr; gap: 24px; }
+      .docs-info { order: 1; }
+      .docs-img-wrap { order: 2; }
+      .news-grid { grid-template-columns: 1fr; }
+      .news-photo img { height: 240px; }
     }
 
     @media (max-width: 768px) {
@@ -521,6 +483,9 @@
       .shell-bubble { width: 190px; font-size: 12px; padding: 12px 14px; }
       .reviews-viewport { height: 420px; }
       .review-slide { height: 420px; }
+      .docs { padding: 60px 0; }
+      .docs-info h3 { font-size: 20px; }
+      .docs-img-wrap { padding: 10px; }
     }
 
     @media (max-width: 380px) {
@@ -865,7 +830,23 @@
     <section class="news" id="news">
       <div class="container">
         <p class="eyebrow reveal from-left">Новости и события</p>
-        <p class="news-soon reveal">Скоро тут появится информация о прошедших мероприятиях и участии.</p>
+        <h2 class="section-title reveal">Чемпионат по <mark>пауэрлифтингу</mark>.</h2>
+        <p class="news-text reveal">
+          26 декабря прошёл чемпионат по пауэрлифтингу среди мужчин и девушек.
+          SHELTER выступил спонсором события — протеин получили два победителя.
+        </p>
+
+        <div class="news-grid reveal">
+          <a href="images/news1.jpg" target="_blank" rel="noopener" class="news-photo">
+            <img src="images/news1.jpg" alt="Чемпионат по пауэрлифтингу — фото 1" loading="lazy" />
+          </a>
+          <a href="images/news2.jpg" target="_blank" rel="noopener" class="news-photo">
+            <img src="images/news2.jpg" alt="Чемпионат по пауэрлифтингу — фото 2" loading="lazy" />
+          </a>
+          <a href="images/news3.jpg" target="_blank" rel="noopener" class="news-photo">
+            <img src="images/news3.jpg" alt="Чемпионат по пауэрлифтингу — фото 3" loading="lazy" />
+          </a>
+        </div>
       </div>
     </section>
 
@@ -911,7 +892,6 @@
       </div>
     </section>
 
-    <!-- ДОКУМЕНТАЦИЯ -->
     <section class="docs" id="docs">
       <div class="container">
         <p class="eyebrow reveal from-left">Документация</p>
@@ -925,6 +905,10 @@
               SHELTER — это не «порошок из гаража». У нас есть документы, подтверждающие
               безопасность и состав продукта. По запросу мы можем предоставить скан
               свидетельства о государственной регистрации (СГР) или декларации соответствия.
+            </p>
+            <p>
+              Если тебе нужны документы для маркетплейса, для сети или просто для
+              уверенности — напиши в Telegram, и мы пришлём.
             </p>
             <a href="https://t.me/dmitriy_shelter" target="_blank" rel="noopener" class="docs-link">
               Запросить документ в Telegram →
@@ -972,7 +956,7 @@
     <div class="container footer-inner">
       <div style="display:flex; flex-direction:column; gap:6px;">
         <span>© 2026 SHELTER</span>
-        <span>ИП Бычков Дмитрий Денисович · ИНН 245722008400 · ОГРНИП 326246800029551</span>
+        <span>ИП [ТВОИ ФИО] · ИНН [ТВОЙ ИНН] · ОГРНИП [ТВОЙ ОГРНИП]</span>
       </div>
       <div class="footer-social">
         <a href="https://t.me/shelter_protein" target="_blank" rel="noopener noreferrer">
